@@ -950,11 +950,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795164568,
-        "narHash": "sha256-VxD+uqg/o4wDUdM0IGhCez0cTtu46i0k1jV0vN6ELwk=",
+        "lastModified": 1796068757,
+        "narHash": "sha256-RXZkaKK5gC4QW790ttBzoF80jORf5Jrlah3VW891Drw=",
         "owner": "nhooey",
         "repo": "nix-devshell-cached-exports",
-        "rev": "805d2890318a1ac9b2adb6c31cd18a53c889508a",
+        "rev": "ff98f8e6f6ca272392fa54e1f71698b94e3ce39e",
         "type": "github"
       },
       "original": {

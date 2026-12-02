@@ -35,11 +35,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795208825,
-        "narHash": "sha256-IZJg4YBqhMz0aJjFHsNeWXU19UuxvfmJ+BAng2nII4Y=",
+        "lastModified": 1796237234,
+        "narHash": "sha256-g0i/LCD+hzZyulwvXL9FbviGDYMxNqtlITm8CQ7MPJ8=",
         "owner": "nhooey",
         "repo": "agent-skill-flake",
-        "rev": "2c21db1b531b5dccbe715a2803bd678a612aa803",
+        "rev": "77c542c34614dfe1d5ca383d14e391bc605787d9",
         "type": "github"
       },
       "original": {

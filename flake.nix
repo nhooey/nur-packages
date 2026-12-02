@@ -140,10 +140,11 @@
 
       # Inputs that power this flake itself, not downstream package repos.
       # Everything else in `inputs` is treated as an aggregated repo.
-      # `devshell` hosts the dev shell; `agent-skill-flake` is the builder
-      # library (it supplies the `darwinModules` hook and the dev shell's
-      # `devshellSkillsHook` wiring). The dev-shell skill sources live in the
-      # runtime `skills-devshell/` sub-flake, not here.
+      # `devshell` hosts the dev shell. `agent-skill-flake`, the builder
+      # library behind the `darwinModules` hook and the dev shell's
+      # `devshellSkillsHook` wiring, is aggregated too, for its `agy`
+      # package. The dev-shell skill sources live in the runtime
+      # `skills-devshell/` sub-flake, not here.
       infrastructureInputs = [
         "self"
         "nixpkgs"
@@ -152,7 +153,6 @@
         "treefmt-nix"
         "devshell"
         "gradle2nix"
-        "agent-skill-flake"
       ];
 
       aggregatedInputs = builtins.removeAttrs inputs infrastructureInputs;

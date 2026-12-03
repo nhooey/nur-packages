@@ -133,7 +133,7 @@
         # Follow agent-skills-nixpkgs's builder lib onto the root's so the two
         # share one agent-skills-nix node instead of locking a second builder
         # subtree.
-        agent-skill-flake.follows = "agent-skills-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
   };

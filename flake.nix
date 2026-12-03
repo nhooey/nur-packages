@@ -42,11 +42,13 @@
 
     claude-in-nix-devshell = {
       url = "github:nhooey/claude-in-nix-devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
 
     cljfmt = {
@@ -64,15 +66,17 @@
     # Source of `darwinModules.default` below. Not aggregated as a package
     # repo — it exposes `darwinModules` / `lib`, no `packages`. The dev-shell
     # skill set lives in the runtime `skills-devshell/` sub-flake (invoked by
-    # the dev shell via `agent-skill-flake.lib.devshellSkillsHook`), which
+    # the dev shell via `agent-skills-nix.lib.devshellSkillsHook`), which
     # keeps the skill mesh out of this root's lock.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.devshell.follows = "devshell";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        devshell.follows = "devshell";
+      };
     };
 
     gradle2nix = {
@@ -82,20 +86,24 @@
 
     nix-devshell-cached-exports = {
       url = "github:nhooey/nix-devshell-cached-exports";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
 
     jellyfin-settings = {
       url = "github:nhooey/jellyfin-settings";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
 
     nix-jetbrains-project-setup = {
@@ -107,23 +115,26 @@
     };
 
     # The single conduit to every skills-* repo this flake aggregates as
-    # packages. skillspkgs aggregates nhooey/{nix-gstack, git-skills,
-    # nix-skills} and the third-party skill wrappers under `skillspkgs/pkgs/`,
-    # so we rely on it to forward those packages (merged into this flake's
-    # `packages.<system>`) instead of importing each repo as a direct input
-    # here. This stays a root input because it feeds a NON-dev-shell output
-    # (the aggregated package set), unlike the dev-shell-only skill sources now
-    # isolated in `skills-devshell/`.
-    skillspkgs = {
-      url = "github:nhooey/skillspkgs";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.devshell.follows = "devshell";
-      # Follow skillspkgs's builder lib onto the root's so the two share one
-      # agent-skill-flake node instead of locking a second builder subtree.
-      inputs.agent-skill-flake.follows = "agent-skill-flake";
+    # packages. agent-skills-nixpkgs aggregates nhooey/{nix-gstack, git-skills,
+    # nix-skills} and the third-party skill wrappers under
+    # `agent-skills-nixpkgs/pkgs/`, so we rely on it to forward those packages
+    # (merged into this flake's `packages.<system>`) instead of importing each
+    # repo as a direct input here. This stays a root input because it feeds a
+    # NON-dev-shell output (the aggregated package set), unlike the
+    # dev-shell-only skill sources now isolated in `skills-devshell/`.
+    agent-skills-nixpkgs = {
+      url = "github:nhooey/agent-skills-nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        devshell.follows = "devshell";
+        # Follow agent-skills-nixpkgs's builder lib onto the root's so the two
+        # share one agent-skills-nix node instead of locking a second builder
+        # subtree.
+        agent-skill-flake.follows = "agent-skills-nix";
+      };
     };
   };
 
@@ -132,7 +143,7 @@
       self,
       nixpkgs,
       gradle2nix,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
     let
@@ -140,7 +151,7 @@
 
       # Inputs that power this flake itself, not downstream package repos.
       # Everything else in `inputs` is treated as an aggregated repo.
-      # `devshell` hosts the dev shell. `agent-skill-flake`, the builder
+      # `devshell` hosts the dev shell. `agent-skills-nix`, the builder
       # library behind the `darwinModules` hook and the dev shell's
       # `devshellSkillsHook` wiring, is aggregated too, for its `agy`
       # package. The dev-shell skill sources live in the runtime
@@ -179,13 +190,14 @@
       } aggregatedInputs;
 
       # Root-side wiring for the runtime `skills-devshell/` sub-flake. The skill
-      # set itself (git/GitHub pack + skillspkgs' `authoring` combination + the
-      # nix-bump skill from nix-skills) is defined in `skills-devshell/flake.nix`
-      # and invoked via `nix run "$PRJ_ROOT/skills-devshell#..."` at runtime, so
-      # the skill sources stay out of this root's lock. `devshellSkills.startup`
-      # is the reconcile snippet; `devshellSkills.commands` are the repo-agnostic
+      # set itself (git/GitHub pack + agent-skills-nixpkgs' `authoring`
+      # combination + the nix-bump skill from nix-skills) is defined in
+      # `skills-devshell/flake.nix` and invoked via `nix run
+      # "$PRJ_ROOT/skills-devshell#..."` at runtime, so the skill sources stay
+      # out of this root's lock. `devshellSkills.startup` is the reconcile
+      # snippet; `devshellSkills.commands` are the repo-agnostic
       # `skills`-category dev-shell commands.
-      devshellSkills = agent-skill-flake.lib.devshellSkillsHook { };
+      devshellSkills = agent-skills-nix.lib.devshellSkillsHook { };
 
       # One treefmt configuration behind both `nix fmt` (the dev shell's `fmt`
       # command) and the `formatting` check.
@@ -397,13 +409,13 @@
         }
       );
 
-      # Drop-in nix-darwin module: wires agent-skill-flake's user-activation
+      # Drop-in nix-darwin module: wires agent-skills-nix's user-activation
       # hook so `darwin-rebuild switch` reconciles `~/.claude/skills/<name>` for
       # every skill the consumer puts in `environment.systemPackages`. Pure
-      # enabler — installs nothing on its own. The consumer (e.g. a MyNixOS
-      # darwin module) lists which packages to install, just like any other
-      # package; agent-skill-flake's auto-discovery picks up the ones carrying
-      # `passthru.isFlakeSkill` (set by `agent-skill-flake.lib.mkSkillFlake`)
+      # enabler — installs nothing on its own. The consumer (e.g. a nix-darwin
+      # module) lists which packages to install, just like any other
+      # package; agent-skills-nix's auto-discovery picks up the ones carrying
+      # `passthru.isFlakeSkill` (set by `agent-skills-nix.lib.mkSkillFlake`)
       # and ignores the rest.
       #
       # Consume with:
@@ -413,14 +425,18 @@
       #       agent-skill-nhooey-nix-flakes
       #       # ...etc — listed explicitly, never auto-populated
       #     ];
-      darwinModules.default = { lib, ... }: {
-        imports = [ agent-skill-flake.darwinModules.default ];
-        services.agent-skill-flake.enable = lib.mkDefault true;
-        # `scope` is a required, default-less enum upstream; default it to
-        # `personal` ($HOME/<agent suffix>) — the value home-manager
-        # activations almost always want — so this drop-in module evaluates
-        # without forcing every consumer to set it. Still overridable.
-        services.agent-skill-flake.scope = lib.mkDefault "personal";
-      };
+      darwinModules.default =
+        { lib, ... }:
+        {
+          imports = [ agent-skills-nix.darwinModules.default ];
+          services.agent-skills-nix = {
+            enable = lib.mkDefault true;
+            # `scope` is a required, default-less enum upstream; default it to
+            # `personal` ($HOME/<agent suffix>) — the value home-manager
+            # activations almost always want — so this drop-in module evaluates
+            # without forcing every consumer to set it. Still overridable.
+            scope = lib.mkDefault "personal";
+          };
+        };
     };
 }

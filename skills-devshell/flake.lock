@@ -54,11 +54,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796339303,
-        "narHash": "sha256-KTqvj6jBjuklMrseAmuenrA328ULT8lxm7OaSQvyURc=",
+        "lastModified": 1796400849,
+        "narHash": "sha256-yJSUvLc2Y+rbc2fPGfTF/IbdsEdfUtkVKf++0HuWAl4=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "34987410da174f3cc3d814014bbd5a8d33efdda9",
+        "rev": "22fccafc8f060a361bcbe5cdad6517d363699011",
         "type": "github"
       },
       "original": {

@@ -161,6 +161,17 @@
         crane.follows = "crane";
       };
     };
+
+    nix-flake-bump-cascade = {
+      url = "github:nhooey/nix-flake-bump-cascade";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        crane.follows = "crane";
+      };
+    };
   };
 
   outputs =

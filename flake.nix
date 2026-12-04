@@ -39,6 +39,7 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    crane.url = "github:ipetkov/crane";
 
     claude-in-nix-devshell = {
       url = "github:nhooey/claude-in-nix-devshell";
@@ -136,6 +137,30 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
+
+    git-worktree-manager = {
+      url = "github:nhooey/git-worktree-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+        crane.follows = "crane";
+      };
+    };
+
+    git-marshal = {
+      url = "github:nhooey/git-marshal";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+        crane.follows = "crane";
+      };
+    };
   };
 
   outputs =
@@ -162,6 +187,7 @@
         "systems"
         "flake-parts"
         "treefmt-nix"
+        "crane"
         "devshell"
         "gradle2nix"
       ];

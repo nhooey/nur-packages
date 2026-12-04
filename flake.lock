@@ -889,11 +889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796400024,
-        "narHash": "sha256-sIrr4biIApvqRIE0rpxeNPUfQHX8hj2ZH8EmF3M0gdY=",
+        "lastModified": 1796405261,
+        "narHash": "sha256-8UIkp30FX7QUkYzxNLk6wWsLpX0BHMC9xPlAwpnwo9I=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "bd8c595bc6c2c79b76a02bf53d3e47b7c5e18d82",
+        "rev": "0801bf4d7ae155e4f73a467f8f560db8cb2dfab2",
         "type": "github"
       },
       "original": {
@@ -1134,6 +1134,38 @@
       "original": {
         "owner": "jlesquembre",
         "repo": "nix-fetcher-data",
+        "type": "github"
+      }
+    },
+    "nix-flake-bump-cascade": {
+      "inputs": {
+        "crane": [
+          "crane"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796406141,
+        "narHash": "sha256-FrBA6k85YmCJ4zd+MKtD7dOHPHUS0YadvuDkJa7bO6M=",
+        "owner": "nhooey",
+        "repo": "nix-flake-bump-cascade",
+        "rev": "6cca121a94922f4d7a98917c70dcd670f6abe879",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "nix-flake-bump-cascade",
         "type": "github"
       }
     },
@@ -1421,6 +1453,7 @@
         "gradle2nix": "gradle2nix",
         "jellyfin-settings": "jellyfin-settings",
         "nix-devshell-cached-exports": "nix-devshell-cached-exports",
+        "nix-flake-bump-cascade": "nix-flake-bump-cascade",
         "nix-jetbrains-project-setup": "nix-jetbrains-project-setup",
         "nixpkgs": "nixpkgs_3",
         "systems": "systems_7",

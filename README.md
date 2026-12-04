@@ -3,7 +3,7 @@
 Personal [NUR](https://github.com/nix-community/NUR) repository.
 Layout follows the [`nur-packages-template`](https://github.com/nix-community/nur-packages-template) conventions: `default.nix` exposes the NUR-style attrset, `ci.nix` filters it to buildable / cacheable derivations for CI, and per-package sources live under `pkgs/<category>/<name>/`.
 
-This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, `treefmt-nix`, `devshell`, `gradle2nix` and `agent-skills-nix`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
+This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, `treefmt-nix`, `crane`, `devshell` and `gradle2nix`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
 
 ## Use
 
@@ -44,6 +44,9 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 | `nix-devshell-cached-exports` | [`nhooey/nix-devshell-cached-exports`](https://github.com/nhooey/nix-devshell-cached-exports) |
 | `nix-jetbrains-project-setup` | [`nhooey/nix-jetbrains-project-setup`](https://github.com/nhooey/nix-jetbrains-project-setup) (also re-exports its Home Manager module as `homeModules.nix-jetbrains-project-setup`) |
 | `agent-skills-nixpkgs` | [`nhooey/agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs) (re-aggregates nix-gstack, git-skills, nix-skills, and third-party skill wrappers) |
+| `git-worktree-manager` | [`nhooey/git-worktree-manager`](https://github.com/nhooey/git-worktree-manager) |
+| `git-marshal` | [`nhooey/git-marshal`](https://github.com/nhooey/git-marshal) (exposes `git-marshal` and `git-merge-train`) |
+| `nix-flake-bump-cascade` | [`nhooey/nix-flake-bump-cascade`](https://github.com/nhooey/nix-flake-bump-cascade) |
 
 Adding another aggregated repo is a one-input edit to `flake.nix`; see the header comment there for the recipe.
 Last-write-wins on name collisions.

@@ -453,6 +453,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "cursor-plugins-src": {
       "flake": false,
       "locked": {
@@ -852,6 +867,41 @@
         "type": "github"
       }
     },
+    "git-marshal": {
+      "inputs": {
+        "agent-skills-nix": [
+          "agent-skills-nix"
+        ],
+        "crane": [
+          "crane"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796400024,
+        "narHash": "sha256-sIrr4biIApvqRIE0rpxeNPUfQHX8hj2ZH8EmF3M0gdY=",
+        "owner": "nhooey",
+        "repo": "git-marshal",
+        "rev": "bd8c595bc6c2c79b76a02bf53d3e47b7c5e18d82",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "git-marshal",
+        "type": "github"
+      }
+    },
     "git-skills": {
       "inputs": {
         "agent-plugins-nixpkgs": "agent-plugins-nixpkgs",
@@ -887,6 +937,41 @@
       "original": {
         "owner": "nhooey",
         "repo": "git-skills",
+        "type": "github"
+      }
+    },
+    "git-worktree-manager": {
+      "inputs": {
+        "agent-skills-nix": [
+          "agent-skills-nix"
+        ],
+        "crane": [
+          "crane"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796387849,
+        "narHash": "sha256-nNbsfC5rB2PzvfSxifcwScDLeoaTfFP5lpFP61JAZXs=",
+        "owner": "nhooey",
+        "repo": "git-worktree-manager",
+        "rev": "9a28fdf11aa14c61b67d7ab2d99270b69651c312",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "git-worktree-manager",
         "type": "github"
       }
     },
@@ -1328,8 +1413,11 @@
         "agent-skills-nixpkgs": "agent-skills-nixpkgs",
         "claude-in-nix-devshell": "claude-in-nix-devshell",
         "cljfmt": "cljfmt",
+        "crane": "crane",
         "devshell": "devshell_5",
         "flake-parts": "flake-parts_5",
+        "git-marshal": "git-marshal",
+        "git-worktree-manager": "git-worktree-manager",
         "gradle2nix": "gradle2nix",
         "jellyfin-settings": "jellyfin-settings",
         "nix-devshell-cached-exports": "nix-devshell-cached-exports",

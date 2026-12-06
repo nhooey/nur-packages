@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${1:-}" = "--help" ]; then
+  printf 'Usage: nix-devshell-cached-exports --exec -- <command> [args...]\n'
+  exit 0
+fi
+
+if [ "${1:-}" = "--exec" ] && [ "${2:-}" = "--" ]; then
+  shift 2
+  printf 'devshell-exec\n' >>"$STUB_LOG"
+  exec "$@"
+fi
+
+exit 2

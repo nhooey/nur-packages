@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{
+  printf 'inner:'
+  if [ "$#" -gt 0 ]; then
+    printf ' %s' "$@"
+  fi
+  printf '\n'
+} >>"$STUB_LOG"

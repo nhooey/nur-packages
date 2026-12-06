@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{
+  printf 'unwrapped:'
+  if [ "$#" -gt 0 ]; then
+    printf ' %s' "$@"
+  fi
+  printf '\n'
+  if [ "${STUB_PRINT_ENV:-}" = "1" ]; then
+    printf 'SHELL=%s\n' "${SHELL:-}"
+    printf 'ZSH_PATH=%s\n' "$(command -v zsh 2>/dev/null || true)"
+  fi
+} >>"$STUB_LOG"

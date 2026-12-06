@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+{
+  printf 'agentelegraph:'
+  printf ' %s' "$@"
+  printf '\n'
+  for var in AGY_WRAPPED CLAUDE_WRAPPED CODEX_WRAPPED OPENCODE_WRAPPED; do
+    if [ -n "${!var:-}" ]; then
+      printf 'env:%s=%s\n' "$var" "${!var}"
+    fi
+  done
+} >>"$STUB_LOG"
+
+if [ -n "${STUB_AGENTELEGRAPH_SLEEP:-}" ]; then
+  sleep "$STUB_AGENTELEGRAPH_SLEEP"
+fi
+
+exit "${STUB_AGENTELEGRAPH_EXIT:-0}"

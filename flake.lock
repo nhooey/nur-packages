@@ -1830,11 +1830,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796587853,
-        "narHash": "sha256-rYN/ZB967cwrboNL7BQp6Qo8GCLaO7TQbxed6kHx5KE=",
+        "lastModified": 1796597105,
+        "narHash": "sha256-9nEon/542kCaK/eh4P5XxheHi2qOtGFAyf0okEGI1q4=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "de718057a12b8df85a11dd3c2902d6a4dc25a8ed",
+        "rev": "d1b3e3170046f08223bd4e13bac3b60636c17289",
         "type": "github"
       },
       "original": {
@@ -2684,11 +2684,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796584378,
-        "narHash": "sha256-WfkADkG7VqRvRCFnDfr8sv+6MffME3XDvS6ZtUFyg0o=",
+        "lastModified": 1796596768,
+        "narHash": "sha256-+m7IGDseCpVkVvVHUoY4UFOXtvZaWeq1nU4/RjhJxyk=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "13cb057f1b8d6076585eb2946dba56c408811604",
+        "rev": "1fe2f9d871ba332fe876aff45cbe0f98b87b7e07",
         "type": "github"
       },
       "original": {

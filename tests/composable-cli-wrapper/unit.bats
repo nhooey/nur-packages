@@ -336,6 +336,42 @@ run_agy_guard() {
   fi
 }
 
+@test "agy-env prepends Nix profile dirs ahead of /usr/bin without duplicating entries" {
+  local work="$BATS_TEST_TMPDIR/path-hygiene-repo"
+  local bash_bin
+  bash_bin=$(command -v bash)
+  mkdir -p "$work"
+
+  local expected_prefix="/etc/profiles/per-user/testuser/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin"
+  export STUB_PRINT_ENV=1
+
+  # /usr/bin ahead of existing Nix profile dirs + duplicate entries + custom entry
+  run env -i HOME="$HOME" USER="testuser" TMPDIR="${TMPDIR:-/tmp}" \
+    PATH="/usr/bin:/etc/profiles/per-user/testuser/bin:/bin:/run/current-system/sw/bin:/usr/bin:/custom/bin:$PATH" \
+    STUB_LOG="$STUB_LOG" STUB_PRINT_ENV=1 \
+    AGY_TARGET_BIN="$stubs/fake-unwrapped" \
+    "$bash_bin" -c 'cd "$1" && exec "$2" "$3" --version' _ "$work" "$bash_bin" "$agy_env_script"
+  [ "$status" -eq 0 ]
+
+  local got_path
+  got_path=$(sed -n 's/^PATH=//p' "$STUB_LOG" | tail -n 1)
+  [ -n "$got_path" ]
+
+  # Exact Nix profile prefix is present and precedes /usr/bin
+  [[ $got_path == *"$expected_prefix"* ]]
+  local before_usr_bin="${got_path%%/usr/bin*}"
+  [[ $before_usr_bin == *"$expected_prefix"* ]]
+
+  # Existing non-duplicate entries are preserved
+  [[ ":$got_path:" == *":/custom/bin:"* ]]
+  [[ ":$got_path:" == *":/bin:"* ]]
+
+  # No duplicate PATH entries anywhere
+  local dupes
+  dupes=$(printf '%s\n' "$got_path" | tr ':' '\n' | sort | uniq -d)
+  [ -z "$dupes" ]
+}
+
 @test "unwrapped-shim prefers pinned default path and falls back to PATH skipping sibling" {
   run env WRAPPER_CLI_NAME=agy WRAPPER_UNWRAPPED_DEFAULT="$stubs/fake-unwrapped" \
     bash "$unwrapped_script" --version
@@ -366,4 +402,27 @@ run_agy_guard() {
   [ -x "$CODEX_PKG/bin/codex-unwrapped" ]
   [ -x "$OPENCODE_PKG/bin/opencode" ]
   [ -x "$OPENCODE_PKG/bin/opencode-unwrapped" ]
+}
+
+@test "built agy package prepends Nix profile dirs ahead of /usr/bin with no duplicate PATH entries" {
+  [ -n "${AGY_PKG:-}" ] || skip "AGY_PKG not set"
+
+  local expected_prefix="/etc/profiles/per-user/testuser/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin"
+  run env USER="testuser" STUB_LOG="$STUB_LOG" STUB_PRINT_ENV=1 \
+    WRAPPER_TEST_FORCE_TTY=0 \
+    WRAPPER_TEST_UNWRAPPED_BIN="$stubs/fake-unwrapped" \
+    PATH="/usr/bin:/bin:/run/current-system/sw/bin:/usr/bin" \
+    "$AGY_PKG/bin/agy" --version
+  [ "$status" -eq 0 ]
+
+  local got_path
+  got_path=$(sed -n 's/^PATH=//p' "$STUB_LOG" | tail -n 1)
+  [ -n "$got_path" ]
+  [[ $got_path == *"$expected_prefix"* ]]
+  local before_usr_bin="${got_path%%/usr/bin*}"
+  [[ $before_usr_bin == *"$expected_prefix"* ]]
+
+  local dupes
+  dupes=$(printf '%s\n' "$got_path" | tr ':' '\n' | sort | uniq -d)
+  [ -z "$dupes" ]
 }

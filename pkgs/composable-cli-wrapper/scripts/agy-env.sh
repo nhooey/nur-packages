@@ -7,12 +7,16 @@
 #      atomically (unless git-tracked or unchanged), ensures `/.agents/skills.json`
 #      is listed in `<git-common-dir>/info/exclude` outside marked blocks, and
 #      prepends `--add-dir <folder>` for each discovered skills parent directory.
-#   2. macOS Seatbelt zsh shim: sets SHELL=/bin/zsh and prepends a per-user
+#   2. Nix profile PATH hygiene: prepends `/etc/profiles/per-user/$USER/bin`,
+#      `/run/current-system/sw/bin`, and `/nix/var/nix/profiles/default/bin`
+#      ahead of system defaults on PATH while preserving existing entries
+#      without duplicating them.
+#   3. macOS Seatbelt zsh shim: sets SHELL=/bin/zsh and prepends a per-user
 #      temporary directory containing only `zsh -> /bin/zsh` to PATH after
 #      devshell activation, leaving bash and Nix coreutils unshadowed.
-#   3. Dev-shell activation via `nix-devshell-cached-exports --exec --` when
+#   4. Dev-shell activation via `nix-devshell-cached-exports --exec --` when
 #      available on PATH and advertising `--exec` in `--help`.
-#   4. Explicit downstream target via AGY_TARGET_BIN (pinned to agy-unwrapped
+#   5. Explicit downstream target via AGY_TARGET_BIN (pinned to agy-unwrapped
 #      by the Nix package), with non-self PATH lookup as fallback.
 #
 # Packaged via pkgs.writeShellApplication.
@@ -107,6 +111,41 @@ darwin_zsh_shim_dir() {
   printf '%s\n' "$dir"
 }
 
+prepend_nix_profile_paths() {
+  local exclude_dir=${1:-}
+  local user_name dir joined seen=":"
+  local -a prefix=() existing=() result=()
+
+  user_name=${USER:-$(id -un 2>/dev/null || true)}
+  if [ -n "$user_name" ]; then
+    prefix+=("/etc/profiles/per-user/$user_name/bin")
+  fi
+  prefix+=(
+    "/run/current-system/sw/bin"
+    "/nix/var/nix/profiles/default/bin"
+  )
+
+  IFS=: read -r -a existing <<<"${PATH:-}"
+  for dir in "${prefix[@]}" ${existing[@]+"${existing[@]}"}; do
+    [ -n "$dir" ] || continue
+    if [ -n "$exclude_dir" ] && [ "$dir" = "$exclude_dir" ]; then
+      continue
+    fi
+    case "$seen" in
+    *":$dir:"*) continue ;;
+    esac
+    seen="${seen}${dir}:"
+    result+=("$dir")
+  done
+
+  joined=$(
+    IFS=:
+    printf '%s' "${result[*]}"
+  )
+  PATH="$joined"
+  export PATH
+}
+
 main() {
   local target_bin root skills_dir link target parent
   local -a folders=()
@@ -133,13 +172,15 @@ main() {
     ensure_excluded "$root"
   fi
 
-  local agy help_text zsh_shim_dir folder
+  local agy help_text zsh_shim_dir="" devshell_bin="" folder
   local -a flags=() cmd=()
   if [ -n "$target_bin" ] && [ -x "$target_bin" ] && [ ! -d "$target_bin" ]; then
     agy="$target_bin"
   else
     agy=$(resolve_fallback_agy) || die "no target agy executable found"
   fi
+
+  devshell_bin=$(command -v nix-devshell-cached-exports 2>/dev/null || true)
 
   for folder in "${folders[@]}"; do
     flags+=(--add-dir "$folder")
@@ -156,10 +197,16 @@ main() {
     )
   fi
 
-  if command -v nix-devshell-cached-exports >/dev/null 2>&1 &&
-    help_text=$(nix-devshell-cached-exports --help 2>/dev/null) &&
+  prepend_nix_profile_paths "$zsh_shim_dir"
+
+  if [ -z "$devshell_bin" ]; then
+    devshell_bin=$(command -v nix-devshell-cached-exports 2>/dev/null || true)
+  fi
+
+  if [ -n "$devshell_bin" ] &&
+    help_text=$("$devshell_bin" --help 2>/dev/null) &&
     [[ $help_text == *"--exec"* ]]; then
-    exec nix-devshell-cached-exports --exec -- "${cmd[@]}"
+    exec "$devshell_bin" --exec -- "${cmd[@]}"
   fi
 
   exec "${cmd[@]}"

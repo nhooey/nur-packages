@@ -43,10 +43,12 @@
 let
   unwrappedPkg = writeShellApplication {
     name = "${name}-unwrapped";
-    runtimeInputs = [ coreutils ];
+    runtimeInputs = [ ];
     runtimeEnv = {
       WRAPPER_CLI_NAME = name;
       WRAPPER_UNWRAPPED_DEFAULT = unwrappedDefaultPath;
+      WRAPPER_REALPATH_BIN = "${coreutils}/bin/realpath";
+      WRAPPER_DIRNAME_BIN = "${coreutils}/bin/dirname";
     };
     text = builtins.readFile ./scripts/unwrapped-shim.sh;
     meta = {

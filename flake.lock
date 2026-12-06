@@ -889,11 +889,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796405261,
-        "narHash": "sha256-8UIkp30FX7QUkYzxNLk6wWsLpX0BHMC9xPlAwpnwo9I=",
+        "lastModified": 1796491131,
+        "narHash": "sha256-XQ8qbKc3q5kgmktrSvSBGd2Iq+2ybIc6PvtpbnFaX98=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "0801bf4d7ae155e4f73a467f8f560db8cb2dfab2",
+        "rev": "0f0f494928d94c39edba3b375c2d1387f3d63de5",
         "type": "github"
       },
       "original": {

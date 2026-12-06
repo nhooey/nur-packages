@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ -n "${STUB_CURL_LOG:-}" ]; then
+  {
+    printf 'curl:'
+    printf ' %s' "$@"
+    printf '\n'
+  } >>"$STUB_CURL_LOG"
+fi
+
+exit "${STUB_CURL_EXIT:-0}"

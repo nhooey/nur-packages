@@ -251,6 +251,7 @@
           };
           settings.formatter.shfmt.includes = [
             "tests/background-items/stubs/*"
+            "tests/composable-cli-wrapper/stubs/*"
             "tests/nur-packages/stubs/*"
           ];
           settings.global.excludes = [
@@ -283,6 +284,7 @@
       packages = forAllSystems (
         system:
         let
+          pkgs = pkgsFor system;
           base =
             lib.filterAttrs (_: lib.isDerivation) (localAttrsFor system)
             // aggregatedFor "packages" system
@@ -298,6 +300,9 @@
               "/usr/local/bin/claude"
             else
               null;
+          composableWrappers = pkgs.callPackage ./pkgs/composable-cli-wrapper {
+            claudeInNixDevshell = base.claude-in-nix-devshell or null;
+          };
         in
         base
         // lib.optionalAttrs (homebrewClaude != null && base ? claude-in-nix-devshell) {
@@ -305,7 +310,22 @@
             realClaude = homebrewClaude;
           };
         }
+        // {
+          inherit (composableWrappers)
+            agy
+            agy-unwrapped
+            claude
+            claude-unwrapped
+            codex
+            codex-unwrapped
+            opencode
+            opencode-unwrapped
+            ;
+        }
       );
+
+      lib.mkComposableCliWrapper =
+        pkgs: pkgs.callPackage ./pkgs/composable-cli-wrapper/mk-composable-cli-wrapper.nix { };
 
       # numtide/devshell-backed dev shell. Its install-skills startup hook
       # reconciles the dev-shell skill set (authoring + git-skills pack + the
@@ -401,6 +421,40 @@
                 cd src
                 patchShebangs tests/nur-packages
                 NP_SCRIPT=${lib.getExe (nurPackagesToolFor system)} bats tests/nur-packages/unit.bats
+                touch $out
+              '';
+
+          composable-cli-wrapper-shellcheck =
+            pkgs.runCommand "composable-cli-wrapper-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
+              ''
+                cd ${./.}
+                shellcheck pkgs/composable-cli-wrapper/scripts/*.sh tests/composable-cli-wrapper/stubs/*
+                touch $out
+              '';
+
+          composable-cli-wrapper-unit =
+            pkgs.runCommand "composable-cli-wrapper-unit"
+              {
+                nativeBuildInputs = [
+                  pkgs.bash
+                  pkgs.bats
+                  pkgs.coreutils
+                  pkgs.git
+                  pkgs.gnugrep
+                  pkgs.gnused
+                  pkgs.jq
+                ];
+              }
+              ''
+                cp -r ${./.} src
+                chmod -R u+w src
+                cd src
+                patchShebangs pkgs/composable-cli-wrapper/scripts tests/composable-cli-wrapper
+                AGY_PKG=${self.packages.${system}.agy} \
+                CLAUDE_PKG=${self.packages.${system}.claude} \
+                CODEX_PKG=${self.packages.${system}.codex} \
+                OPENCODE_PKG=${self.packages.${system}.opencode} \
+                  bats tests/composable-cli-wrapper/unit.bats
                 touch $out
               '';
         }

@@ -10,5 +10,6 @@ set -euo pipefail
   if [ "${STUB_PRINT_ENV:-}" = "1" ]; then
     printf 'SHELL=%s\n' "${SHELL:-}"
     printf 'ZSH_PATH=%s\n' "$(command -v zsh 2>/dev/null || true)"
+    printf 'PATH=%s\n' "${PATH:-}"
   fi
 } >>"$STUB_LOG"

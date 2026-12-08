@@ -19,7 +19,11 @@
     # adds nothing of its own.
     agent-skills-nixpkgs-combinations = {
       url = "github:nhooey/agent-skills-nixpkgs?dir=sources/combinations";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skills-nix.follows = "agent-skills-nix";
+        shell-skills.inputs.skill-authoring-skills.follows = "agent-skills-nixpkgs-combinations/skill-authoring-skills";
+      };
     };
   };
 

@@ -77,6 +77,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         devshell.follows = "devshell";
+        document-skills.follows = "agent-skills-nixpkgs/document-skills";
       };
     };
 
@@ -135,6 +136,30 @@
         # share one agent-skills-nix node instead of locking a second builder
         # subtree.
         agent-skills-nix.follows = "agent-skills-nix";
+        # Deduplicate transitive skill-repo inputs onto agent-skills-nixpkgs's
+        # own pins so a skill release moves a single input in flake.lock.
+        coding-agent-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        git-skills.inputs = {
+          document-skills.follows = "agent-skills-nixpkgs/document-skills";
+          agent-plugins-nix.inputs.agent-skills-nix.follows = "agent-skills-nix";
+          git-marshal.follows = "git-marshal";
+          git-worktree-manager.follows = "git-worktree-manager";
+        };
+        macos-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        nix-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        python-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        shell-skills.inputs = {
+          document-skills.follows = "agent-skills-nixpkgs/document-skills";
+          skill-authoring-skills.follows = "agent-skills-nixpkgs/skill-authoring-skills";
+        };
+        skill-authoring-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        software-design-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        typescript-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        writing-skills.inputs.document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        xtdb-skills.inputs = {
+          document-skills.follows = "agent-skills-nixpkgs/document-skills";
+          skill-authoring-skills.follows = "agent-skills-nixpkgs/skill-authoring-skills";
+        };
       };
     };
 
@@ -169,6 +194,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
         crane.follows = "crane";
       };
     };

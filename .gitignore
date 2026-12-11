@@ -7,3 +7,6 @@
 # skills' preferences files beside them are the project's own.
 /.agents/skills/*
 !/.agents/skills/*.preferences.md
+
+/.direnv/
+/.envrc.local

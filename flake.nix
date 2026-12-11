@@ -198,6 +198,15 @@
         crane.follows = "crane";
       };
     };
+
+    declarative-plans = {
+      url = "github:nhooey/declarative-plans";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   outputs =

@@ -584,6 +584,32 @@
         "type": "github"
       }
     },
+    "declarative-plans": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797016957,
+        "narHash": "sha256-HauWWNba45jwVcVyLTS443XFbn2AO2OdOZ572TBGs/Q=",
+        "owner": "nhooey",
+        "repo": "declarative-plans",
+        "rev": "98f0e97792d92fa918a1c7378ebf1b30809db5c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "declarative-plans",
+        "type": "github"
+      }
+    },
     "devshell": {
       "inputs": {
         "nixpkgs": [
@@ -1480,6 +1506,7 @@
         "claude-in-nix-devshell": "claude-in-nix-devshell",
         "cljfmt": "cljfmt",
         "crane": "crane",
+        "declarative-plans": "declarative-plans",
         "devshell": "devshell_4",
         "flake-parts": "flake-parts_3",
         "git-marshal": "git-marshal",

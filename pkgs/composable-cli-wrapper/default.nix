@@ -9,7 +9,6 @@
   coreutils,
   git,
   jq,
-  claudeInNixDevshell ? null,
 }:
 let
   mkComposableCliWrapper = callPackage ./mk-composable-cli-wrapper.nix { };
@@ -85,14 +84,6 @@ let
     name = "claude";
     envPrefix = "CLAUDE";
     unwrappedDefaultPath = homebrewPathFor "claude";
-    mkInnerBin =
-      if claudeInNixDevshell != null then
-        unwrappedBin:
-        claudeInNixDevshell.override {
-          realClaude = unwrappedBin;
-        }
-      else
-        null;
     headlessFlags = [
       "--print"
       "-p"

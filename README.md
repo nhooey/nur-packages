@@ -36,17 +36,18 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 
 ## Aggregated repos
 
-| Input          | Source                                                                                 |
-|----------------|----------------------------------------------------------------------------------------|
-| `claude-in-nix-devshell` | [`nhooey/claude-in-nix-devshell`](https://github.com/nhooey/claude-in-nix-devshell) |
-| `cljfmt`       | [`nhooey/nix-cljfmt`](https://github.com/nhooey/nix-cljfmt)                            |
-| `jellyfin-settings` | [`nhooey/jellyfin-settings`](https://github.com/nhooey/jellyfin-settings) (also re-exports its Home Manager module as `homeModules.jellyfin-settings`) |
-| `nix-devshell-cached-exports` | [`nhooey/nix-devshell-cached-exports`](https://github.com/nhooey/nix-devshell-cached-exports) |
-| `nix-jetbrains-project-setup` | [`nhooey/nix-jetbrains-project-setup`](https://github.com/nhooey/nix-jetbrains-project-setup) (also re-exports its Home Manager module as `homeModules.nix-jetbrains-project-setup`) |
+| Input | Source |
+|---|---|
+| `agent-skills-nix` | [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) (also provides `darwinModules.default` and the devshell skills hook) |
 | `agent-skills-nixpkgs` | [`nhooey/agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs) (re-aggregates nix-gstack, git-skills, nix-skills, and third-party skill wrappers) |
-| `git-worktree-manager` | [`nhooey/git-worktree-manager`](https://github.com/nhooey/git-worktree-manager) |
+| `cljfmt` | [`nhooey/nix-cljfmt`](https://github.com/nhooey/nix-cljfmt) |
+| `declarative-plans` | [`nhooey/declarative-plans`](https://github.com/nhooey/declarative-plans) |
 | `git-marshal` | [`nhooey/git-marshal`](https://github.com/nhooey/git-marshal) |
+| `git-worktree-manager` | [`nhooey/git-worktree-manager`](https://github.com/nhooey/git-worktree-manager) |
+| `jellyfin-settings` | [`nhooey/jellyfin-settings`](https://github.com/nhooey/jellyfin-settings) (also re-exports its Home Manager module as `homeModules.jellyfin-settings`) |
+| `nix-devshell-cached-exports` | [`nhooey/nix-devshell-cached-exports`](https://github.com/nhooey/nix-devshell-cached-exports) (also re-exports its nix-darwin module as `darwinModules.nix-devshell-cached-exports`) |
 | `nix-flake-bump-cascade` | [`nhooey/nix-flake-bump-cascade`](https://github.com/nhooey/nix-flake-bump-cascade) |
+| `nix-jetbrains-project-setup` | [`nhooey/nix-jetbrains-project-setup`](https://github.com/nhooey/nix-jetbrains-project-setup) (also re-exports its Home Manager module as `homeModules.nix-jetbrains-project-setup`) |
 
 Adding another aggregated repo is a one-input edit to `flake.nix`; see the header comment there for the recipe.
 Last-write-wins on name collisions.

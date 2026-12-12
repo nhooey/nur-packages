@@ -45,7 +45,7 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 | `nix-jetbrains-project-setup` | [`nhooey/nix-jetbrains-project-setup`](https://github.com/nhooey/nix-jetbrains-project-setup) (also re-exports its Home Manager module as `homeModules.nix-jetbrains-project-setup`) |
 | `agent-skills-nixpkgs` | [`nhooey/agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs) (re-aggregates nix-gstack, git-skills, nix-skills, and third-party skill wrappers) |
 | `git-worktree-manager` | [`nhooey/git-worktree-manager`](https://github.com/nhooey/git-worktree-manager) |
-| `git-marshal` | [`nhooey/git-marshal`](https://github.com/nhooey/git-marshal) (exposes `git-marshal` and `git-merge-train`) |
+| `git-marshal` | [`nhooey/git-marshal`](https://github.com/nhooey/git-marshal) |
 | `nix-flake-bump-cascade` | [`nhooey/nix-flake-bump-cascade`](https://github.com/nhooey/nix-flake-bump-cascade) |
 
 Adding another aggregated repo is a one-input edit to `flake.nix`; see the header comment there for the recipe.

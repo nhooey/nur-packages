@@ -28,17 +28,28 @@
         projectRootFile = "flake.nix";
         programs = {
           nixfmt.enable = true;
+          shellcheck = {
+            enable = true;
+            excludes = [ ".envrc" ];
+          };
           shfmt = {
             enable = true;
             indent_size = 2;
           };
         };
         settings = {
-          formatter.shfmt.includes = [
-            "tests/background-items/stubs/*"
-            "tests/composable-cli-wrapper/stubs/*"
-            "tests/nur-packages/stubs/*"
-          ];
+          formatter = {
+            shellcheck.includes = [
+              "tests/background-items/stubs/*"
+              "tests/composable-cli-wrapper/stubs/*"
+              "tests/nur-packages/stubs/*"
+            ];
+            shfmt.includes = [
+              "tests/background-items/stubs/*"
+              "tests/composable-cli-wrapper/stubs/*"
+              "tests/nur-packages/stubs/*"
+            ];
+          };
           global.excludes = [
             ".agents/**"
             ".claude/**"
@@ -86,20 +97,34 @@
       };
 
       checks = {
-        aggregated-for = import ../tests/aggregated-for { inherit pkgs; };
-
-        readme-inputs-sync = import ../tests/readme-inputs-sync {
-          inherit pkgs;
-          readmePath = ../README.md;
-          expectedInputs = builtins.attrNames aggregatedInputs;
-        };
-
-        nur-packages-shellcheck =
-          pkgs.runCommand "nur-packages-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
+        nix-unit =
+          let
+            expectedInputsFile = pkgs.writeText "expected-inputs.json" (
+              builtins.toJSON (builtins.attrNames aggregatedInputs)
+            );
+            src = lib.fileset.toSource {
+              root = ../.;
+              fileset = lib.fileset.unions [
+                ../README.md
+                ../lib/aggregated-for.nix
+                ../tests/unit.nix
+              ];
+            };
+          in
+          pkgs.runCommand "nix-unit"
+            {
+              nativeBuildInputs = [ pkgs.nix-unit ];
+            }
             ''
-              cd ${../.}
-              shellcheck tools/nur-packages/nur-packages.sh tests/nur-packages/stubs/*
-              touch $out
+              export HOME="$TMPDIR"
+              nix-unit \
+                --show-trace \
+                --eval-store "$TMPDIR/store" \
+                --arg lib 'import ${inputs.nixpkgs}/lib' \
+                --argstr readmePath ${src}/README.md \
+                --arg expectedInputs 'builtins.fromJSON (builtins.readFile ${expectedInputsFile})' \
+                ${src}/tests/unit.nix
+              touch "$out"
             '';
 
         # The command, built, against a stub of nix.
@@ -120,14 +145,6 @@
               cd src
               patchShebangs tests/nur-packages
               NP_SCRIPT=${lib.getExe nurPackagesTool} bats tests/nur-packages/unit.bats
-              touch $out
-            '';
-
-        composable-cli-wrapper-shellcheck =
-          pkgs.runCommand "composable-cli-wrapper-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
-            ''
-              cd ${../.}
-              shellcheck pkgs/composable-cli-wrapper/scripts/*.sh tests/composable-cli-wrapper/stubs/*
               touch $out
             '';
 
@@ -159,14 +176,6 @@
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         background-items = selfPackages.background-items;
-
-        background-items-shellcheck =
-          pkgs.runCommand "background-items-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
-            ''
-              cd ${../.}
-              shellcheck modules/background-items/*.sh tests/background-items/stubs/*
-              touch $out
-            '';
 
         # The command, built, against stubs of launchctl, osascript, sudo
         # and sfltool, in a temporary HOME and root folder.

@@ -4,13 +4,6 @@
   aggregatedInputs,
   ...
 }:
-let
-  # Root-side wiring for the runtime `skills-devshell/` sub-flake. The skill
-  # set itself is defined in `skills-devshell/flake.nix` and invoked via
-  # `nix run "$PRJ_ROOT/skills-devshell#..."` at runtime, so the skill
-  # sources stay out of this root's lock.
-  devshellSkills = inputs.agent-skills-nix.lib.devshellSkillsHook { };
-in
 {
   imports = [
     inputs.devshell.flakeModule
@@ -60,16 +53,36 @@ in
           {bold}{14}🚀 Entering nur-packages dev shell{reset}
           Run {bold}menu{reset} to list available commands.
         '';
-        devshell.startup.install-skills.text = devshellSkills.startup;
         commands = [
+          # ci
+          {
+            category = "ci";
+            name = "check";
+            command = ''nix flake check "$@"'';
+            help = "Run the full test suite via nix flake check";
+          }
+
+          # dev
+          {
+            category = "dev";
+            name = "fmt";
+            command = ''nix fmt "$@"'';
+            help = "Format the tree with treefmt (nixfmt + shfmt)";
+          }
           {
             category = "dev";
             package = nurPackagesTool;
             help = "List (`list`) and build (`build <package>...`) this flake's packages";
           }
-        ]
-        ++ devshellSkills.standardCommands
-        ++ devshellSkills.commands;
+
+          # maintenance
+          {
+            category = "maintenance";
+            name = "update-flake";
+            command = ''nix flake update "$@"'';
+            help = "Update all flake inputs and rewrite flake.lock";
+          }
+        ];
       };
 
       checks = {

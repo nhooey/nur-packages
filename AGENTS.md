@@ -4,7 +4,7 @@ A personal NUR repository and package aggregator. `default.nix` exposes the NUR-
 
 ## Build and test
 
-`nix develop` enters the dev shell, which installs the project's skills into `.agents/skills/` from the `skills-devshell/` sub-flake and puts these commands on the `PATH`; `menu` lists them all.
+`nix develop` enters the dev shell and puts these commands on the `PATH`; `menu` lists them all.
 
 - `nur-packages list`: the packages this flake exposes for this machine's system (`--system <system>` for another).
 - `nur-packages build <package>...`: builds packages.

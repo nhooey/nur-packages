@@ -3,7 +3,7 @@
 Personal [NUR](https://github.com/nix-community/NUR) repository.
 Layout follows the [`nur-packages-template`](https://github.com/nix-community/nur-packages-template) conventions: `default.nix` exposes the NUR-style attrset, `ci.nix` filters it to buildable / cacheable derivations for CI, and per-package sources live under `pkgs/<category>/<name>/`.
 
-This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, `treefmt-nix`, `crane`, `devshell` and `gradle2nix`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
+This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, `crane` and `gradle2nix`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
 
 ## Use
 

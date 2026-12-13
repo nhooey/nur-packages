@@ -27,26 +27,18 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Shared infrastructure inputs declared once at the root so every input
-    # below can `follows` them to a single node, collapsing the duplicated
-    # nix-systems / flake-parts / treefmt-nix subtrees that otherwise bloat
-    # flake.lock. Listed in `infrastructureInputs` below so they are not
-    # mistaken for aggregated package repos.
+    # below can `follows` them to a single node, collapsing duplicated
+    # nix-systems / flake-parts subtrees that otherwise bloat flake.lock.
+    # Listed in `infrastructureInputs` below so they are not mistaken for
+    # aggregated package repos.
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
     crane.url = "github:ipetkov/crane";
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     gradle2nix = {
       url = "github:nhooey/gradle2nix/v2_bugfix-remove-param-console-plain";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -60,7 +52,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        devshell.follows = "devshell";
       };
     };
 
@@ -78,7 +69,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        devshell.follows = "devshell";
         # Follow agent-skills-nixpkgs's builder lib onto the root's so the two
         # share one agent-skills-nix node instead of locking a second builder
         # subtree.
@@ -139,7 +129,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         crane.follows = "crane";
       };
@@ -151,7 +140,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -162,7 +150,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -173,7 +160,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         crane.follows = "crane";
       };
@@ -185,20 +171,16 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
   };
 
   outputs =
     {
-      self,
       nixpkgs,
       flake-parts,
       systems,
-      devshell,
       gradle2nix,
-      treefmt-nix,
       agent-skills-nix,
       ...
     }@inputs:
@@ -207,20 +189,17 @@
 
       # Inputs that power this flake itself, not downstream package repos.
       # Everything else in `inputs` is treated as an aggregated repo.
-      # `devshell` hosts the dev shell. `agent-skills-nix`, the builder
-      # library behind the `darwinModules` hook and the dev shell's
-      # `devshellSkillsHook` wiring, is aggregated too, for its `agy`
-      # package. The dev-shell skill sources live in the runtime
-      # `skills-devshell/` sub-flake, not here.
+      # `agent-skills-nix`, the builder library behind the `darwinModules` hook
+      # and the dev shell's `devshellSkillsHook` wiring, is aggregated too.
+      # The dev-shell skill sources live in the runtime `skills-devshell/`
+      # sub-flake, not here.
       infrastructureInputs = [
         "self"
         "nixpkgs"
         "flake-parts"
         "systems"
         "crane"
-        "devshell"
         "gradle2nix"
-        "treefmt-nix"
       ];
 
       aggregatedInputs = builtins.removeAttrs inputs infrastructureInputs;
@@ -232,22 +211,29 @@
         inherit lib;
         metaKeys = [ "default" ];
       } aggregatedInputs;
-
-      # Root-side wiring for the runtime `skills-devshell/` sub-flake. The skill
-      # set itself is defined in `skills-devshell/flake.nix` and invoked via
-      # `nix run "$PRJ_ROOT/skills-devshell#..."` at runtime, so the skill
-      # sources stay out of this root's lock.
-      devshellSkills = agent-skills-nix.lib.devshellSkillsHook { };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        devshell.flakeModule
-        treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
       # Restrict to systems gradle2nix actually has a builder for; otherwise
       # evaluating `legacyPackages.${system}` on an unsupported host errors.
       systems = lib.filter (s: gradle2nix.builders ? ${s}) (import systems);
+
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          _module.args.aggregatedInputs = aggregatedInputs;
+          imports = [ ./dev/flake-module.nix ];
+        };
+      };
 
       flake = {
         lib.mkComposableCliWrapper =
@@ -288,7 +274,6 @@
       perSystem =
         {
           pkgs,
-          self',
           system,
           ...
         }:
@@ -297,10 +282,6 @@
             inherit pkgs;
             buildGradlePackage = gradle2nix.builders.${system}.buildGradlePackage;
           };
-
-          # `nur-packages`, the dev shell's command for listing and building
-          # this flake's packages; see tools/nur-packages.
-          nurPackagesTool = pkgs.callPackage ./tools/nur-packages/package.nix { };
 
           # `background-items`, the command behind darwinModules.background-items,
           # exposed on Darwin so `nix run .#background-items -- --check` works
@@ -312,29 +293,6 @@
           composableWrappers = pkgs.callPackage ./pkgs/composable-cli-wrapper { };
         in
         {
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              shfmt = {
-                enable = true;
-                indent_size = 2;
-              };
-            };
-            settings = {
-              formatter.shfmt.includes = [
-                "tests/background-items/stubs/*"
-                "tests/composable-cli-wrapper/stubs/*"
-                "tests/nur-packages/stubs/*"
-              ];
-              global.excludes = [
-                ".agents/**"
-                ".claude/**"
-                "*.bats"
-              ];
-            };
-          };
-
           legacyPackages = localAttrs // aggregatedFor "legacyPackages" system;
 
           packages =
@@ -353,137 +311,6 @@
                 opencode-unwrapped
                 ;
             };
-
-          devshells.default = {
-            name = "nur-packages";
-            motd = ''
-              {bold}{14}🚀 Entering nur-packages dev shell{reset}
-              Run {bold}menu{reset} to list available commands.
-            '';
-            devshell.startup.install-skills.text = devshellSkills.startup;
-            commands = [
-              {
-                category = "dev";
-                package = nurPackagesTool;
-                help = "List (`list`) and build (`build <package>...`) this flake's packages";
-              }
-            ]
-            ++ devshellSkills.standardCommands
-            ++ devshellSkills.commands;
-          };
-
-          checks = {
-            aggregated-for = import ./tests/aggregated-for { inherit pkgs; };
-
-            readme-inputs-sync = import ./tests/readme-inputs-sync {
-              inherit pkgs;
-              readmePath = ./README.md;
-              expectedInputs = builtins.attrNames aggregatedInputs;
-            };
-
-            nur-packages-shellcheck =
-              pkgs.runCommand "nur-packages-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
-                ''
-                  cd ${./.}
-                  shellcheck tools/nur-packages/nur-packages.sh tests/nur-packages/stubs/*
-                  touch $out
-                '';
-
-            # The command, built, against a stub of nix.
-            nur-packages-unit =
-              pkgs.runCommand "nur-packages-unit"
-                {
-                  nativeBuildInputs = [
-                    pkgs.bash
-                    pkgs.bats
-                    pkgs.coreutils
-                    pkgs.gnugrep
-                    pkgs.gnused
-                  ];
-                }
-                ''
-                  cp -r ${./.} src
-                  chmod -R u+w src
-                  cd src
-                  patchShebangs tests/nur-packages
-                  NP_SCRIPT=${lib.getExe nurPackagesTool} bats tests/nur-packages/unit.bats
-                  touch $out
-                '';
-
-            composable-cli-wrapper-shellcheck =
-              pkgs.runCommand "composable-cli-wrapper-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
-                ''
-                  cd ${./.}
-                  shellcheck pkgs/composable-cli-wrapper/scripts/*.sh tests/composable-cli-wrapper/stubs/*
-                  touch $out
-                '';
-
-            composable-cli-wrapper-unit =
-              pkgs.runCommand "composable-cli-wrapper-unit"
-                {
-                  nativeBuildInputs = [
-                    pkgs.bash
-                    pkgs.bats
-                    pkgs.coreutils
-                    pkgs.git
-                    pkgs.gnugrep
-                    pkgs.gnused
-                    pkgs.jq
-                  ];
-                }
-                ''
-                  cp -r ${./.} src
-                  chmod -R u+w src
-                  cd src
-                  patchShebangs pkgs/composable-cli-wrapper/scripts tests/composable-cli-wrapper
-                  AGY_PKG=${self'.packages.agy} \
-                  CLAUDE_PKG=${self'.packages.claude} \
-                  CODEX_PKG=${self'.packages.codex} \
-                  OPENCODE_PKG=${self'.packages.opencode} \
-                    bats tests/composable-cli-wrapper/unit.bats
-                  touch $out
-                '';
-          }
-          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-            background-items = self'.packages.background-items;
-
-            background-items-shellcheck =
-              pkgs.runCommand "background-items-shellcheck" { nativeBuildInputs = [ pkgs.shellcheck ]; }
-                ''
-                  cd ${./.}
-                  shellcheck modules/background-items/*.sh tests/background-items/stubs/*
-                  touch $out
-                '';
-
-            # The command, built, against stubs of launchctl, osascript, sudo
-            # and sfltool, in a temporary HOME and root folder.
-            background-items-unit =
-              pkgs.runCommand "background-items-unit"
-                {
-                  nativeBuildInputs = [
-                    pkgs.bash
-                    pkgs.bats
-                    pkgs.coreutils
-                    pkgs.jq
-                  ];
-                }
-                ''
-                  cp -r ${./.} src
-                  chmod -R u+w src
-                  cd src
-                  patchShebangs tests/background-items
-                  export HOME=$TMPDIR/home
-                  mkdir -p "$HOME"
-                  BI_SCRIPT=${lib.getExe self'.packages.background-items} bats tests/background-items/unit.bats
-                  touch $out
-                '';
-
-            # The module evaluated against stubs of the nix-darwin options it
-            # reads and sets; see tests/background-items/darwin-module.nix.
-            background-items-darwin-module = import ./tests/background-items/darwin-module.nix {
-              inherit pkgs;
-            };
-          };
         };
     };
 }

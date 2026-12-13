@@ -38,7 +38,7 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 
 | Input | Source |
 |---|---|
-| `agent-skills-nix` | [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) (also provides `darwinModules.default` and the devshell skills hook) |
+| `agent-skills-nix` | [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) (also provides `darwinModules.default`) |
 | `agent-skills-nixpkgs` | [`nhooey/agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs) (re-aggregates nix-gstack, git-skills, nix-skills, and third-party skill wrappers) |
 | `cljfmt` | [`nhooey/nix-cljfmt`](https://github.com/nhooey/nix-cljfmt) |
 | `declarative-plans` | [`nhooey/declarative-plans`](https://github.com/nhooey/declarative-plans) |

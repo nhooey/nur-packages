@@ -45,9 +45,7 @@
     };
 
     # Aggregated downstream repositories (alphabetical).
-    # `agent-skills-nix` also provides `darwinModules.default` and the devshell
-    # skill-reconcile hook. The dev-shell skill set itself lives in the runtime
-    # `skills-devshell/` sub-flake, keeping the skill mesh out of this root lock.
+    # `agent-skills-nix` also provides `darwinModules.default`.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
@@ -62,9 +60,7 @@
     # nix-skills} and the third-party skill wrappers under
     # `agent-skills-nixpkgs/pkgs/`, so we rely on it to forward those packages
     # (merged into this flake's `packages.<system>`) instead of importing each
-    # repo as a direct input here. This stays a root input because it feeds a
-    # NON-dev-shell output (the aggregated package set), unlike the
-    # dev-shell-only skill sources now isolated in `skills-devshell/`.
+    # repo as a direct input here.
     agent-skills-nixpkgs = {
       url = "github:nhooey/agent-skills-nixpkgs";
       inputs = {
@@ -246,10 +242,8 @@
 
       # Inputs that power this flake itself, not downstream package repos.
       # Everything else in `inputs` is treated as an aggregated repo.
-      # `agent-skills-nix`, the builder library behind the `darwinModules` hook
-      # and the dev shell's `devshellSkillsHook` wiring, is aggregated too.
-      # The dev-shell skill sources live in the runtime `skills-devshell/`
-      # sub-flake, not here.
+      # `agent-skills-nix`, the builder library behind `darwinModules.default`,
+      # is aggregated too.
       infrastructureInputs = [
         "self"
         "nixpkgs"

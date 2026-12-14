@@ -73,8 +73,6 @@
             nixpkgs.follows = "nixpkgs";
             systems.follows = "systems";
             flake-parts.follows = "flake-parts";
-            treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-            agent-skills-nix.follows = "agent-skills-nix";
           };
         };
         data-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
@@ -91,17 +89,12 @@
         };
         nix-gstack.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
         nix-microsoft-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        nix-skills.inputs = {
-          treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-          document-skills.follows = "agent-skills-nixpkgs/document-skills";
-        };
         python-skills.inputs = {
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
         rust-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
         shell-skills.inputs = {
-          nixpkgs-terminal-notifier.follows = "nixpkgs";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
           skill-authoring-skills.follows = "agent-skills-nixpkgs/skill-authoring-skills";
@@ -133,7 +126,6 @@
         flake-utils.inputs.systems.follows = "systems";
         devshell.follows = "agent-skills-nix/devshell";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
         clj-nix.inputs = {
           nixpkgs.follows = "nixpkgs";
           devshell.follows = "agent-skills-nix/devshell";
@@ -170,7 +162,6 @@
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
 
@@ -180,9 +171,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "agent-skills-nixpkgs/document-skills";
       };
     };
 
@@ -193,7 +181,6 @@
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "agent-skills-nixpkgs/document-skills";
       };
     };
@@ -204,7 +191,6 @@
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
       };
     };
 
@@ -215,7 +201,6 @@
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        agent-skill-flake.follows = "agent-skills-nix";
         document-skills.follows = "agent-skills-nixpkgs/document-skills";
       };
     };

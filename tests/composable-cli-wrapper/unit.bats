@@ -28,7 +28,7 @@ run_agy_guard() {
     WRAPPER_ENV_PREFIX=AGY \
     WRAPPER_UNWRAPPED_BIN="$stubs/fake-unwrapped" \
     WRAPPER_INNER_BIN="$stubs/fake-inner" \
-    WRAPPER_HEADLESS_FLAGS="--print -p --help -h --version -V -v" \
+    WRAPPER_HEADLESS_FLAGS="--print -p --remote-agent --help -h --version -V -v" \
     WRAPPER_BYPASS_SUBCOMMANDS="mcp plugin plugins auth login logout config doctor acp conversations agent agents changelog help install mic-serve models remote-control update usage" \
     WRAPPER_BROKER_URL="http://127.0.0.1:7337/healthz" \
     WRAPPER_HEALTHZ_TIMEOUT="0.3" \
@@ -94,7 +94,7 @@ run_agy_guard() {
 }
 
 @test "headless and info flags bypass agentelegraph launch even on interactive TTY" {
-  for flag in --print -p --help -h --version -V -v; do
+  for flag in --print -p --remote-agent --help -h --version -V -v; do
     : >"$STUB_LOG"
     : >"$STUB_CURL_LOG"
     WRAPPER_TEST_FORCE_TTY=1 run run_agy_guard "$flag" "extra"
@@ -102,6 +102,20 @@ run_agy_guard() {
     [ "$(cat "$STUB_LOG")" = "inner: $flag extra" ]
     [ ! -s "$STUB_CURL_LOG" ]
   done
+}
+
+@test "agy --remote-agent bypasses agentelegraph launch and execs inner directly" {
+  WRAPPER_TEST_FORCE_TTY=1 run run_agy_guard --remote-agent
+  [ "$status" -eq 0 ]
+  [ "$(cat "$STUB_LOG")" = "inner: --remote-agent" ]
+  [ ! -s "$STUB_CURL_LOG" ]
+
+  : >"$STUB_LOG"
+  : >"$STUB_CURL_LOG"
+  WRAPPER_TEST_FORCE_TTY=1 run run_agy_guard --remote-agent=ws://example.invalid/ws --model fast
+  [ "$status" -eq 0 ]
+  [ "$(cat "$STUB_LOG")" = "inner: --remote-agent=ws://example.invalid/ws --model fast" ]
+  [ ! -s "$STUB_CURL_LOG" ]
 }
 
 @test "non-chat subcommands bypass agentelegraph launch even on interactive TTY" {
@@ -425,4 +439,17 @@ run_agy_guard() {
   local dupes
   dupes=$(printf '%s\n' "$got_path" | tr ':' '\n' | sort | uniq -d)
   [ -z "$dupes" ]
+}
+
+@test "built agy package bypasses agentelegraph launch for --remote-agent on interactive TTY" {
+  [ -n "${AGY_PKG:-}" ] || skip "AGY_PKG not set"
+
+  run env STUB_LOG="$STUB_LOG" STUB_CURL_LOG="$STUB_CURL_LOG" \
+    WRAPPER_TEST_FORCE_TTY=1 \
+    WRAPPER_TEST_UNWRAPPED_BIN="$stubs/fake-unwrapped" \
+    "$AGY_PKG/bin/agy" --remote-agent
+  [ "$status" -eq 0 ]
+  grep -q '^unwrapped: .*--remote-agent$' "$STUB_LOG"
+  ! grep -q '^agentelegraph:' "$STUB_LOG"
+  [ ! -s "$STUB_CURL_LOG" ]
 }

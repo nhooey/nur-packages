@@ -49,6 +49,7 @@ let
     headlessFlags = [
       "--print"
       "-p"
+      "--remote-agent"
       "--help"
       "-h"
       "--version"

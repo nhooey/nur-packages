@@ -69,9 +69,9 @@ setup() {
 }
 
 @test "list rejects a stray argument" {
-  run bash "$script" list xtdb
+  run bash "$script" list git-marshal
   [ "$status" -eq 2 ]
-  [[ $output == *"unexpected argument 'xtdb'"* ]]
+  [[ $output == *"unexpected argument 'git-marshal'"* ]]
 }
 
 @test "build with no package is a usage error and runs no nix" {
@@ -82,25 +82,25 @@ setup() {
 }
 
 @test "build rejects an unknown option" {
-  run bash "$script" build --fast xtdb
+  run bash "$script" build --fast git-marshal
   [ "$status" -eq 2 ]
   [[ $output == *"unknown option '--fast'"* ]]
 }
 
 @test "build builds every package in one nix call from the repository root" {
-  run bash "$script" build xtdb background-items
+  run bash "$script" build git-marshal background-items
   [ "$status" -eq 0 ]
-  [ "$(cat "$STUB_LOG")" = "build /repo#xtdb /repo#background-items" ]
+  [ "$(cat "$STUB_LOG")" = "build /repo#git-marshal /repo#background-items" ]
 }
 
 @test "build passes --no-link and everything after -- to nix" {
-  run bash "$script" build --no-link xtdb -- -L --keep-going
+  run bash "$script" build --no-link git-marshal -- -L --keep-going
   [ "$status" -eq 0 ]
-  [ "$(cat "$STUB_LOG")" = "build /repo#xtdb --no-link -L --keep-going" ]
+  [ "$(cat "$STUB_LOG")" = "build /repo#git-marshal --no-link -L --keep-going" ]
 }
 
 @test "build exits with nix's status when nix fails" {
   export STUB_STATUS=7
-  run bash "$script" build xtdb
+  run bash "$script" build git-marshal
   [ "$status" -eq 7 ]
 }

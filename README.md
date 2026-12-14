@@ -3,14 +3,14 @@
 Personal [NUR](https://github.com/nix-community/NUR) repository.
 Layout follows the [`nur-packages-template`](https://github.com/nix-community/nur-packages-template) conventions: `default.nix` exposes the NUR-style attrset, `ci.nix` filters it to buildable / cacheable derivations for CI, and per-package sources live under `pkgs/<category>/<name>/`.
 
-This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, `crane` and `gradle2nix`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
+This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems` and `flake-parts`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
 
 ## Use
 
 ### As a flake
 
 ```sh
-nix run github:nhooey/nur-packages#xtdb
+nix run github:nhooey/nur-packages#git-marshal
 nix build github:nhooey/nur-packages#agent-skill-nhooey-git-hygiene-branch-naming
 ```
 
@@ -20,7 +20,7 @@ nix build github:nhooey/nur-packages#agent-skill-nhooey-git-hygiene-branch-namin
 
 ```nix
 { pkgs ? import <nixpkgs> { } }:
-pkgs.nur.repos.nhooey.xtdb
+pkgs.nur.repos.nhooey.<package>
 ```
 
 Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up in your `nixpkgs` config.
@@ -30,8 +30,7 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 ```nix
 (import (fetchTarball "https://github.com/nhooey/nur-packages/archive/master.tar.gz") {
   inherit pkgs;
-  buildGradlePackage = …;  # required only for gradle2nix-backed packages (e.g. xtdb)
-}).xtdb
+}).<package>
 ```
 
 ## Aggregated repos

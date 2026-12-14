@@ -7,7 +7,6 @@
 # Mirrors the upstream nur-packages-template's ci.nix.
 {
   pkgs ? import <nixpkgs> { },
-  buildGradlePackage ? null,
 }:
 
 with builtins;
@@ -52,9 +51,7 @@ let
 
   outputsOf = p: map (o: p.${o}) p.outputs;
 
-  nurAttrs = import ./default.nix (
-    { inherit pkgs; } // (if buildGradlePackage != null then { inherit buildGradlePackage; } else { })
-  );
+  nurAttrs = import ./default.nix { inherit pkgs; };
 
   nurPkgs = flattenPkgs (
     listToAttrs (

@@ -263,10 +263,7 @@
           "agent-skills-nix",
           "devshell"
         ],
-        "flake-utils": [
-          "gradle2nix",
-          "flake-utils"
-        ],
+        "flake-utils": "flake-utils",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -605,11 +602,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
         "type": "github"
       },
       "original": {
@@ -726,28 +723,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "git-worktree-manager",
-        "type": "github"
-      }
-    },
-    "gradle2nix": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1779349899,
-        "narHash": "sha256-iPerUFE9USKA5DRPZVC7zdjHmpnjo0/wKs62VzpWz68=",
-        "owner": "nhooey",
-        "repo": "gradle2nix",
-        "rev": "f6b3431617fb8c5a97e30ebaf44665f23f983bd2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "ref": "v2_bugfix-remove-param-console-plain",
-        "repo": "gradle2nix",
         "type": "github"
       }
     },
@@ -1286,7 +1261,6 @@
         "flake-parts": "flake-parts",
         "git-marshal": "git-marshal",
         "git-worktree-manager": "git-worktree-manager",
-        "gradle2nix": "gradle2nix",
         "jellyfin-settings": "jellyfin-settings",
         "nix-devshell-cached-exports": "nix-devshell-cached-exports",
         "nix-flake-bump-cascade": "nix-flake-bump-cascade",

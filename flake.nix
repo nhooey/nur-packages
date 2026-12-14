@@ -36,13 +36,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
-    gradle2nix = {
-      url = "github:nhooey/gradle2nix/v2_bugfix-remove-param-console-plain";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-utils.inputs.systems.follows = "systems";
-      };
-    };
 
     # Aggregated downstream repositories (alphabetical).
     # `agent-skills-nix` also provides `darwinModules.default`.
@@ -137,7 +130,7 @@
       url = "github:nhooey/nix-cljfmt";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "gradle2nix/flake-utils";
+        flake-utils.inputs.systems.follows = "systems";
         devshell.follows = "agent-skills-nix/devshell";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
         agent-skill-flake.follows = "agent-skills-nix";
@@ -233,7 +226,6 @@
       nixpkgs,
       flake-parts,
       systems,
-      gradle2nix,
       agent-skills-nix,
       ...
     }@inputs:
@@ -249,7 +241,6 @@
         "nixpkgs"
         "flake-parts"
         "systems"
-        "gradle2nix"
       ];
 
       aggregatedInputs = builtins.removeAttrs inputs infrastructureInputs;
@@ -267,9 +258,7 @@
         inputs.flake-parts.flakeModules.partitions
       ];
 
-      # Restrict to systems gradle2nix actually has a builder for; otherwise
-      # evaluating `legacyPackages.${system}` on an unsupported host errors.
-      systems = lib.filter (s: gradle2nix.builders ? ${s}) (import systems);
+      systems = import systems;
 
       partitionedAttrs = {
         checks = "dev";
@@ -328,10 +317,7 @@
           ...
         }:
         let
-          localAttrs = import ./default.nix {
-            inherit pkgs;
-            buildGradlePackage = gradle2nix.builders.${system}.buildGradlePackage;
-          };
+          localAttrs = import ./default.nix { inherit pkgs; };
 
           # `background-items`, the command behind darwinModules.background-items,
           # exposed on Darwin so `nix run .#background-items -- --check` works

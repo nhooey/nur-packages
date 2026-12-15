@@ -27,6 +27,11 @@
       treefmt = {
         projectRootFile = "flake.nix";
         programs = {
+          nixf-diagnose = {
+            enable = true;
+            autoFix = false;
+            ignore = [ "sema-primop-removed-prefix" ];
+          };
           nixfmt.enable = true;
           shellcheck = {
             enable = true;

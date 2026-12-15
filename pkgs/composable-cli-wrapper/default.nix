@@ -2,7 +2,6 @@
 # `agy`, `claude`, `codex`, and `opencode` (plus their `*-unwrapped` escape
 # hatches).
 {
-  lib,
   pkgs,
   callPackage,
   writeShellApplication,

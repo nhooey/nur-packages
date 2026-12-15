@@ -42,11 +42,13 @@
             shellcheck.includes = [
               "tests/background-items/stubs/*"
               "tests/composable-cli-wrapper/stubs/*"
+              "tests/multi-gitter/stubs/*"
               "tests/nur-packages/stubs/*"
             ];
             shfmt.includes = [
               "tests/background-items/stubs/*"
               "tests/composable-cli-wrapper/stubs/*"
+              "tests/multi-gitter/stubs/*"
               "tests/nur-packages/stubs/*"
             ];
           };
@@ -171,6 +173,24 @@
               CODEX_PKG=${selfPackages.codex} \
               OPENCODE_PKG=${selfPackages.opencode} \
                 bats tests/composable-cli-wrapper/unit.bats
+              touch $out
+            '';
+
+        multi-gitter-unit =
+          pkgs.runCommand "multi-gitter-unit"
+            {
+              nativeBuildInputs = [
+                pkgs.bash
+                pkgs.bats
+                pkgs.coreutils
+              ];
+            }
+            ''
+              cp -r ${../.} src
+              chmod -R u+w src
+              cd src
+              patchShebangs tests/multi-gitter
+              MG_SCRIPT=${lib.getExe selfPackages.multi-gitter} bats tests/multi-gitter/unit.bats
               touch $out
             '';
       }

@@ -7,6 +7,9 @@
 }:
 
 let
-  _ = pkgs;
+  multi-gitter = pkgs.callPackage ./pkgs/multi-gitter { };
 in
-{ }
+{
+  inherit multi-gitter;
+  multi-gitter-unwrapped = multi-gitter.unwrapped;
+}

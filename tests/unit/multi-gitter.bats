@@ -1,12 +1,12 @@
 #!/usr/bin/env bats
 # Unit tests for pkgs/multi-gitter/multi-gitter-wrapper.sh, with multi-gitter
-# replaced by ./stubs/multi-gitter (which logs each call to $STUB_LOG).
+# replaced by ../stubs/multi-gitter/multi-gitter (which logs each call to $STUB_LOG).
 # MG_SCRIPT names the wrapper under test; it defaults to the source file.
 
 setup() {
   here=$(cd "$(dirname "$BATS_TEST_FILENAME")" && pwd)
   script=${MG_SCRIPT:-$here/../../pkgs/multi-gitter/multi-gitter-wrapper.sh}
-  export MULTI_GITTER_BIN=$here/stubs/multi-gitter
+  export MULTI_GITTER_BIN=$here/../stubs/multi-gitter/multi-gitter
   export STUB_LOG=$BATS_TEST_TMPDIR/log
   : >"$STUB_LOG"
 }

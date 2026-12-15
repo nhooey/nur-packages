@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# multi-gitter stand-in for tests/multi-gitter/unit.bats: logs each call to
+# multi-gitter stand-in for tests/unit/multi-gitter.bats: logs each call to
 # $STUB_LOG as one line of space-separated arguments and exits with
 # $STUB_STATUS.
 set -euo pipefail

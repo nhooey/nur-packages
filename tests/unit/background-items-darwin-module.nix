@@ -1,5 +1,5 @@
 # The `background-items-darwin-module` check in flake.nix:
-# modules/background-items, evaluated with lib.evalModules against stubs of
+# modules/darwin/background-items.nix, evaluated with lib.evalModules against stubs of
 # the nix-darwin options it reads and sets, rather than against nix-darwin
 # itself, which would add an input (and lock nodes) for every consumer of
 # this flake. The stubs copy what the module depends on: a launchd job's
@@ -160,7 +160,7 @@ let
       modules = [
         darwinStub
         nixDarwinJobs
-        ../../modules/background-items
+        ../../modules/darwin/background-items.nix
         {
           _module.args.pkgs = pkgs;
           system.primaryUser = "alice";
@@ -353,7 +353,7 @@ pkgs.runCommand "background-items-darwin-module"
 
     bash -e ${extra}
     source=$(recorded 5)
-    cmp "$source" ${../../modules/background-items/launcher.sh} || fail "--source is not launcher.sh"
+    cmp "$source" ${../../pkgs/background-items/launcher.sh} || fail "--source is not launcher.sh"
     expect install-launchers --dir /usr/local/libexec/nix-launchd --source "$source" -- "Demo Prune" "Nix GC" ---
 
     bash -e ${post}

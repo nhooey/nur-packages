@@ -1,17 +1,17 @@
 #!/usr/bin/env bats
-# Unit tests for modules/background-items/background-items.sh, run against a
+# Unit tests for pkgs/background-items/background-items.sh, run against a
 # temporary HOME and root folder, with launchctl, osascript, sudo and sfltool
-# replaced by the stubs in ./stubs (which log to $STUB_LOG and keep their
+# replaced by the stubs in ../stubs/background-items (which log to $STUB_LOG and keep their
 # state in $STUB_STATE). BI_SCRIPT names the script under test; it defaults
 # to the source file.
 
 setup() {
   here=$(cd "$(dirname "$BATS_TEST_FILENAME")" && pwd)
-  script=${BI_SCRIPT:-$here/../../modules/background-items/background-items.sh}
-  export BI_LAUNCHCTL=$here/stubs/launchctl
-  export BI_OSASCRIPT=$here/stubs/osascript
-  export BI_SUDO=$here/stubs/sudo
-  export BI_TEST_FIXTURES=$here/fixtures
+  script=${BI_SCRIPT:-$here/../../pkgs/background-items/background-items.sh}
+  export BI_LAUNCHCTL=$here/../stubs/background-items/launchctl
+  export BI_OSASCRIPT=$here/../stubs/background-items/osascript
+  export BI_SUDO=$here/../stubs/background-items/sudo
+  export BI_TEST_FIXTURES=$here/../fixtures/background-items
   export STUB_STATE=$BATS_TEST_TMPDIR/state
   export STUB_LOG=$BATS_TEST_TMPDIR/log
   mkdir -p "$STUB_STATE"
@@ -122,7 +122,7 @@ bi() { "$script" --config "$config" "$@"; }
 }
 
 @test "check: no drift after apply, exit 0, untracked listed for information" {
-  export BI_SFLTOOL=$here/stubs/sfltool
+  export BI_SFLTOOL=$here/../stubs/background-items/sfltool
   touch "$home/Library/LaunchAgents/com.google.keystone.agent.plist" \
     "$root/Library/LaunchDaemons/com.off.plist" \
     "$home/Library/LaunchAgents/com.untracked.agent.plist"
@@ -210,7 +210,7 @@ bi() { "$script" --config "$config" "$@"; }
 
 @test "install-launchers: copies, replaces, and removes only names it installed" {
   dir=$BATS_TEST_TMPDIR/libexec/nix-launchd
-  src=$here/../../modules/background-items/launcher.sh
+  src=$here/../../pkgs/background-items/launcher.sh
   run "$script" install-launchers --dir "$dir" --source "$src" -- "Nix GC" "Nix Darwin Activation"
   [ "$status" -eq 0 ]
   [ -x "$dir/Nix GC" ] && [ ! -L "$dir/Nix GC" ]
@@ -237,7 +237,7 @@ bi() { "$script" --config "$config" "$@"; }
   target=$BATS_TEST_TMPDIR/elsewhere
   mkdir -p "$target"
   ln -s "$target" "$BATS_TEST_TMPDIR/link"
-  src=$here/../../modules/background-items/launcher.sh
+  src=$here/../../pkgs/background-items/launcher.sh
   run "$script" install-launchers --dir "$BATS_TEST_TMPDIR/link" --source "$src" -- "Nix GC"
   [ "$status" -eq 1 ]
   [[ $output == *"is a symlink; not installing launchers"* ]]
@@ -246,7 +246,7 @@ bi() { "$script" --config "$config" "$@"; }
 
 @test "install-launchers: a manifest entry that is not a plain name is never removed" {
   dir=$BATS_TEST_TMPDIR/libexec/nix-launchd
-  src=$here/../../modules/background-items/launcher.sh
+  src=$here/../../pkgs/background-items/launcher.sh
   mkdir -p "$dir" "$BATS_TEST_TMPDIR/libexec/keep"
   touch "$BATS_TEST_TMPDIR/libexec/keep/file" "$dir/.hidden"
   printf '%s\n' "../keep/file" ".hidden" "" >"$dir/.managed-by-background-items"
@@ -261,9 +261,9 @@ bi() { "$script" --config "$config" "$@"; }
 # PATH; the test runs a copy with that one path pointed at the stub.
 @test "launcher waits for the store, then execs the job's command in its own process" {
   launcher=$BATS_TEST_TMPDIR/launcher
-  sed "s|^/bin/wait4path |$here/stubs/wait4path |" \
-    "$here/../../modules/background-items/launcher.sh" >"$launcher"
-  [ "$(grep -c "^$here/stubs/wait4path /nix/store\$" "$launcher")" -eq 1 ]
+  sed "s|^/bin/wait4path |$here/../stubs/background-items/wait4path |" \
+    "$here/../../pkgs/background-items/launcher.sh" >"$launcher"
+  [ "$(grep -c "^$here/../stubs/background-items/wait4path /nix/store\$" "$launcher")" -eq 1 ]
 
   # The command logs after wait4path, gets its arguments intact, and runs as
   # the launcher's own process (same PID), so launchd's signals reach it.

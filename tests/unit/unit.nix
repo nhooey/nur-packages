@@ -5,7 +5,7 @@
   expectedInputs,
 }:
 let
-  aggregatedFor = import ../lib/aggregated-for.nix {
+  aggregatedFor = import ../../lib/aggregated-for.nix {
     inherit lib;
     metaKeys = [ "default" ];
   };

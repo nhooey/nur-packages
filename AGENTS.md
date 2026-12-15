@@ -8,6 +8,6 @@ A personal NUR repository and package aggregator. `default.nix` exposes the NUR-
 
 - `nur-packages list`: the packages this flake exposes for this machine's system (`--system <system>` for another).
 - `nur-packages build <package>...`: builds packages.
-- `check`: runs `nix flake check`: formatting, `lib/aggregated-for.nix`'s merge rules, and `nur-packages`' shellcheck and bats checks under `tests/nur-packages/` on every system; on Darwin also builds `background-items` and runs its checks under `tests/background-items/`.
+- `check`: runs `nix flake check`: formatting, `lib/aggregated-for.nix`'s merge rules, and `nur-packages`' shellcheck and bats checks under `tests/unit/` on every system; on Darwin also builds `background-items` and runs its checks under `tests/unit/`.
 - `fmt`: formats the tree with treefmt.
 - `update-flake`: updates `flake.lock`.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bats
-# Unit tests for tools/nur-packages/nur-packages.sh, with nix replaced by
-# ./stubs/nix (which logs each call to $STUB_LOG, one per line). NP_SCRIPT
+# Unit tests for pkgs/nur-packages/nur-packages.sh, with nix replaced by
+# ../stubs/nur-packages/nix (which logs each call to $STUB_LOG, one per line). NP_SCRIPT
 # names the script under test; it defaults to the source file.
 
 setup() {
   here=$(cd "$(dirname "$BATS_TEST_FILENAME")" && pwd)
-  script=${NP_SCRIPT:-$here/../../tools/nur-packages/nur-packages.sh}
-  PATH=$here/stubs:$PATH
+  script=${NP_SCRIPT:-$here/../../pkgs/nur-packages/nur-packages.sh}
+  PATH=$here/../stubs/nur-packages:$PATH
   export STUB_LOG=$BATS_TEST_TMPDIR/log
   export STUB_SYSTEM=x86_64-linux
   export PRJ_ROOT=/repo

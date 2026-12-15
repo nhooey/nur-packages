@@ -19,8 +19,8 @@
     }:
     let
       # `nur-packages`, the dev shell's command for listing and building
-      # this flake's packages; see tools/nur-packages.
-      nurPackagesTool = pkgs.callPackage ../tools/nur-packages/package.nix { };
+      # this flake's packages; see pkgs/nur-packages.
+      nurPackagesTool = pkgs.callPackage ../pkgs/nur-packages { };
       selfPackages = self.packages.${system};
     in
     {
@@ -45,16 +45,16 @@
         settings = {
           formatter = {
             shellcheck.includes = [
-              "tests/background-items/stubs/*"
-              "tests/composable-cli-wrapper/stubs/*"
-              "tests/multi-gitter/stubs/*"
-              "tests/nur-packages/stubs/*"
+              "tests/stubs/background-items/*"
+              "tests/stubs/composable-cli-wrapper/*"
+              "tests/stubs/multi-gitter/*"
+              "tests/stubs/nur-packages/*"
             ];
             shfmt.includes = [
-              "tests/background-items/stubs/*"
-              "tests/composable-cli-wrapper/stubs/*"
-              "tests/multi-gitter/stubs/*"
-              "tests/nur-packages/stubs/*"
+              "tests/stubs/background-items/*"
+              "tests/stubs/composable-cli-wrapper/*"
+              "tests/stubs/multi-gitter/*"
+              "tests/stubs/nur-packages/*"
             ];
           };
           global.excludes = [
@@ -114,7 +114,7 @@
               fileset = lib.fileset.unions [
                 ../README.md
                 ../lib/aggregated-for.nix
-                ../tests/unit.nix
+                ../tests/unit/unit.nix
               ];
             };
           in
@@ -130,7 +130,7 @@
                 --arg lib 'import ${inputs.nixpkgs}/lib' \
                 --argstr readmePath ${src}/README.md \
                 --arg expectedInputs 'builtins.fromJSON (builtins.readFile ${expectedInputsFile})' \
-                ${src}/tests/unit.nix
+                ${src}/tests/unit/unit.nix
               touch "$out"
             '';
 
@@ -150,8 +150,8 @@
               cp -r ${../.} src
               chmod -R u+w src
               cd src
-              patchShebangs tests/nur-packages
-              NP_SCRIPT=${lib.getExe nurPackagesTool} bats tests/nur-packages/unit.bats
+              patchShebangs tests/stubs/nur-packages
+              NP_SCRIPT=${lib.getExe nurPackagesTool} bats tests/unit/nur-packages.bats
               touch $out
             '';
 
@@ -172,12 +172,12 @@
               cp -r ${../.} src
               chmod -R u+w src
               cd src
-              patchShebangs pkgs/composable-cli-wrapper/scripts tests/composable-cli-wrapper
+              patchShebangs pkgs/composable-cli-wrapper/scripts tests/stubs/composable-cli-wrapper
               AGY_PKG=${selfPackages.agy} \
               CLAUDE_PKG=${selfPackages.claude} \
               CODEX_PKG=${selfPackages.codex} \
               OPENCODE_PKG=${selfPackages.opencode} \
-                bats tests/composable-cli-wrapper/unit.bats
+                bats tests/unit/composable-cli-wrapper.bats
               touch $out
             '';
 
@@ -194,8 +194,8 @@
               cp -r ${../.} src
               chmod -R u+w src
               cd src
-              patchShebangs tests/multi-gitter
-              MG_SCRIPT=${lib.getExe selfPackages.multi-gitter} bats tests/multi-gitter/unit.bats
+              patchShebangs tests/stubs/multi-gitter
+              MG_SCRIPT=${lib.getExe selfPackages.multi-gitter} bats tests/unit/multi-gitter.bats
               touch $out
             '';
       }
@@ -218,16 +218,16 @@
               cp -r ${../.} src
               chmod -R u+w src
               cd src
-              patchShebangs tests/background-items
+              patchShebangs tests/stubs/background-items
               export HOME=$TMPDIR/home
               mkdir -p "$HOME"
-              BI_SCRIPT=${lib.getExe selfPackages.background-items} bats tests/background-items/unit.bats
+              BI_SCRIPT=${lib.getExe selfPackages.background-items} bats tests/unit/background-items.bats
               touch $out
             '';
 
         # The module evaluated against stubs of the nix-darwin options it
-        # reads and sets; see tests/background-items/darwin-module.nix.
-        background-items-darwin-module = import ../tests/background-items/darwin-module.nix {
+        # reads and sets; see tests/unit/background-items-darwin-module.nix.
+        background-items-darwin-module = import ../tests/unit/background-items-darwin-module.nix {
           inherit pkgs;
         };
       };

@@ -323,7 +323,7 @@
           # services.background-items: keeps the launchd jobs it lists on, off or
           # absent (and nothing else), keeps a list of apps open at login, and
           # names nix-darwin's own jobs in System Settings' Login Items list.
-          background-items = ./modules/background-items;
+          background-items = ./modules/darwin/background-items.nix;
 
           # Schedules `nix-devshell-cached-exports --prune` from a launchd user agent.
           nix-devshell-cached-exports = inputs.nix-devshell-cached-exports.darwinModules.default;
@@ -343,7 +343,7 @@
           # exposed on Darwin so `nix run .#background-items -- --check` works
           # without the module.
           backgroundItemsPackage = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-            background-items = pkgs.callPackage ./modules/background-items/package.nix { };
+            background-items = pkgs.callPackage ./pkgs/background-items { };
           };
 
           composableWrappers = pkgs.callPackage ./pkgs/composable-cli-wrapper { };

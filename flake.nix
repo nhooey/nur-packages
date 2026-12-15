@@ -64,9 +64,11 @@
         # share one agent-skills-nix node instead of locking a second builder
         # subtree.
         agent-skills-nix.follows = "agent-skills-nix";
-        # Deduplicate transitive skill-repo and formatter inputs onto
-        # agent-skills-nixpkgs's own pins so each collapses to one node.
+        # Deduplicate transitive skill-repo, devshell, and formatter inputs onto
+        # shared pins so each collapses to one node.
         coding-agent-skills.inputs = {
+          crane.follows = "git-marshal/crane";
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
           agent-plugins-nix.inputs = {
@@ -75,8 +77,13 @@
             flake-parts.follows = "flake-parts";
           };
         };
-        data-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        data-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
+          treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        };
+        document-skills.inputs.devshell.follows = "agent-skills-nix/devshell";
         git-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
           agent-plugins-nix.follows = "agent-skills-nixpkgs/coding-agent-skills/agent-plugins-nix";
@@ -84,34 +91,50 @@
           git-worktree-manager.follows = "git-worktree-manager";
         };
         macos-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
-        nix-gstack.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
-        nix-microsoft-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        nix-gstack.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
+          treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        };
+        nix-microsoft-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
+          treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        };
         python-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
-        rust-skills.inputs.treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        rust-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
+          treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
+        };
         shell-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
           skill-authoring-skills.follows = "agent-skills-nixpkgs/skill-authoring-skills";
         };
         software-design-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
         typescript-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
         writing-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
         };
         xtdb-skills.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
           treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
           document-skills.follows = "agent-skills-nixpkgs/document-skills";
           skill-authoring-skills.follows = "agent-skills-nixpkgs/skill-authoring-skills";
@@ -159,6 +182,8 @@
     git-worktree-manager = {
       url = "github:nhooey/git-worktree-manager";
       inputs = {
+        cli-plugins.follows = "git-marshal/cli-plugins";
+        devshell.follows = "agent-skills-nix/devshell";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
@@ -178,6 +203,7 @@
       url = "github:nhooey/nix-devshell-cached-exports";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        devshell.follows = "agent-skills-nix/devshell";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
@@ -188,6 +214,14 @@
     nix-flake-bump-cascade = {
       url = "github:nhooey/nix-flake-bump-cascade";
       inputs = {
+        # Keeps its own `agent-skills-nix` pin because its devshell still
+        # imports the removed `devshellSkills` / `devshellSkillsHook` API;
+        # deduplicate its transitive inputs onto the shared nodes instead.
+        agent-skills-nix.inputs = {
+          devshell.follows = "agent-skills-nix/devshell";
+          document-skills.follows = "agent-skills-nixpkgs/document-skills";
+        };
+        cli-plugins.follows = "git-marshal/cli-plugins";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";
@@ -198,6 +232,7 @@
       url = "github:nhooey/nix-jetbrains-project-setup";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        agent-skill-flake.follows = "cljfmt/agent-skill-flake";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
         treefmt-nix.follows = "agent-skills-nixpkgs/document-skills/treefmt-nix";

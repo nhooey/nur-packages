@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# osascript stand-in for tests/background-items/unit.bats. The login items are
+# osascript stand-in for tests/unit/background-items.bats. The login items are
 # the lines of $STUB_STATE/login-items; the AppleScript on stdin says whether
 # to list, add or delete, and the path is the argument after `-`.
 set -euo pipefail

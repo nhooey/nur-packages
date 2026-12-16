@@ -8,7 +8,7 @@ setup() {
   guard_script="$repo_root/pkgs/composable-cli-wrapper/scripts/interactive-guard.sh"
   agy_env_script="$repo_root/pkgs/composable-cli-wrapper/scripts/agy-env.sh"
   unwrapped_script="$repo_root/pkgs/composable-cli-wrapper/scripts/unwrapped-shim.sh"
-  stubs="$here/stubs"
+  stubs="$here/../stubs/composable-cli-wrapper"
 
   export PATH="$stubs:$PATH"
   export STUB_LOG="$BATS_TEST_TMPDIR/stub.log"

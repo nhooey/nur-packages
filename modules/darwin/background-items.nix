@@ -73,7 +73,7 @@ let
   configFile = pkgs.writeText "background-items.json" configJSON;
 
   exe = lib.getExe cfg.package;
-  launcher = ./launcher.sh;
+  launcher = ../../pkgs/background-items/launcher.sh;
 
   # nix-darwin's launchd jobs, by label, with the environment.* attribute
   # their plist is generated into.
@@ -150,8 +150,8 @@ in
 
     package = mkOption {
       type = types.package;
-      default = pkgs.callPackage ./package.nix { };
-      defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { }";
+      default = pkgs.callPackage ../../pkgs/background-items { };
+      defaultText = lib.literalExpression "pkgs.callPackage ../../pkgs/background-items { }";
       description = "The `background-items` command the module runs and installs.";
     };
 

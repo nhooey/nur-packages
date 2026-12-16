@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# nix stand-in for tests/nur-packages/unit.bats: logs each call to $STUB_LOG
+# nix stand-in for tests/unit/nur-packages.bats: logs each call to $STUB_LOG
 # as one line of space-separated arguments; answers
 # `builtins.currentSystem` with $STUB_SYSTEM and any other `nix eval` with
 # $STUB_EVAL; exits with $STUB_STATUS.

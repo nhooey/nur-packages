@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# sfltool stand-in for tests/background-items/unit.bats: `dumpbtm` prints the
+# sfltool stand-in for tests/unit/background-items.bats: `dumpbtm` prints the
 # fixture recorded from macOS 15.
 set -euo pipefail
 [ "$1" = dumpbtm ]

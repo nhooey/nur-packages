@@ -119,20 +119,6 @@
       };
     };
 
-    cljfmt = {
-      url = "github:nhooey/cljfmt-nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        systems.follows = "systems";
-        clj-nix.inputs = {
-          nixpkgs.follows = "nixpkgs";
-          devshell.follows = "agent-skills-nix/devshell";
-          nix-fetcher-data.inputs.flake-parts.follows = "flake-parts";
-        };
-      };
-    };
-
     declarative-plans = {
       url = "github:nhooey/declarative-plans";
       inputs = {

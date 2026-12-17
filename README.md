@@ -39,7 +39,6 @@ Requires [NUR](https://github.com/nix-community/NUR#installation) to be set up i
 |---|---|
 | `agent-skills-nix` | [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) (also provides `darwinModules.default`) |
 | `agent-skills-nixpkgs` | [`nhooey/agent-skills-nixpkgs`](https://github.com/nhooey/agent-skills-nixpkgs) (re-aggregates gstack-nix, git-skills, nix-skills, and third-party skill wrappers) |
-| `cljfmt` | [`nhooey/cljfmt-nix`](https://github.com/nhooey/cljfmt-nix) |
 | `declarative-plans` | [`nhooey/declarative-plans`](https://github.com/nhooey/declarative-plans) |
 | `git-marshal` | [`nhooey/git-marshal`](https://github.com/nhooey/git-marshal) |
 | `git-worktree-manager` | [`nhooey/git-worktree-manager`](https://github.com/nhooey/git-worktree-manager) |

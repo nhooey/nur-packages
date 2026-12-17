@@ -290,58 +290,6 @@
         "type": "github"
       }
     },
-    "clj-nix": {
-      "inputs": {
-        "devshell": [
-          "agent-skills-nix",
-          "devshell"
-        ],
-        "nix-fetcher-data": "nix-fetcher-data",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1756722835,
-        "narHash": "sha256-LL/8t6Gbi/ULXCUFOMX2towQIkpMticXPnEaXn/X+qg=",
-        "owner": "jlesquembre",
-        "repo": "clj-nix",
-        "rev": "135fb54d8e480e4c8b6707783db3649f78054ac3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jlesquembre",
-        "repo": "clj-nix",
-        "type": "github"
-      }
-    },
-    "cljfmt": {
-      "inputs": {
-        "clj-nix": "clj-nix",
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797532557,
-        "narHash": "sha256-lCICKBxv778ZJCAyij9yf2hvFzmoLeqWVxuUNUzKWtI=",
-        "owner": "nhooey",
-        "repo": "cljfmt-nix",
-        "rev": "b0323a831c09653ecb1b83effcb58c7197319716",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "cljfmt-nix",
-        "type": "github"
-      }
-    },
     "clojure-malli-skill-src": {
       "flake": false,
       "locked": {
@@ -993,31 +941,6 @@
         "type": "github"
       }
     },
-    "nix-fetcher-data": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "cljfmt",
-          "clj-nix",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1728229178,
-        "narHash": "sha256-p5Fx880uBYstIsbaDYN7sECJT11oHxZQKtHgMAVblWA=",
-        "owner": "jlesquembre",
-        "repo": "nix-fetcher-data",
-        "rev": "f3a73c34d28db49ef90fd7872a142bfe93120e55",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jlesquembre",
-        "repo": "nix-fetcher-data",
-        "type": "github"
-      }
-    },
     "nix-flake-bump-cascade": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix_2",
@@ -1242,7 +1165,6 @@
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
         "agent-skills-nixpkgs": "agent-skills-nixpkgs",
-        "cljfmt": "cljfmt",
         "declarative-plans": "declarative-plans",
         "flake-parts": "flake-parts",
         "git-marshal": "git-marshal",

@@ -3,7 +3,7 @@
 Personal [NUR](https://github.com/nix-community/NUR) repository.
 Layout follows the [`nur-packages-template`](https://github.com/nix-community/nur-packages-template) conventions: `default.nix` exposes the NUR-style attrset, `ci.nix` filters it to buildable / cacheable derivations for CI, and per-package sources live under `pkgs/<category>/<name>/`.
 
-This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems` and `flake-parts`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
+This flake also acts as an **aggregator**: each input listed in `flake.nix` (other than the infrastructure inputs `nixpkgs`, `systems`, `flake-parts`, and `nix-dev-modules`) contributes its `packages.<system>` and `legacyPackages.<system>` outputs to this flake's, so every downstream package is reachable through one URL.
 
 ## Use
 
@@ -58,7 +58,7 @@ Last-write-wins on name collisions.
 | `darwinModules.nix-devshell-cached-exports` | Weekly `nix-devshell-cached-exports --prune` (re-exported)                              |
 | `darwinModules.background-items`   | `services.background-items` ([`modules/darwin/background-items.nix`](modules/darwin/background-items.nix)): keeps the launchd jobs it lists on, off or absent and leaves every other job alone; keeps a list of apps open at login; names nix-darwin's own jobs in System Settings' Login Items list. `background-items --check` reports drift. |
 
-`nix flake check` runs the formatting check, the aggregation merge-rule check (`lib/aggregated-for.nix`) and the `nur-packages` command's shellcheck and bats checks on every system, and on Darwin also the `background-items` checks (module evaluation with its activation scripts run, shellcheck, and a bats suite against stubbed `launchctl`/`osascript`).
+`nix flake check` runs the formatting check, the `README.md` aggregated-inputs sync check and the `nur-packages` command's shellcheck and bats checks on every system, and on Darwin also the `background-items` checks (module evaluation with its activation scripts run, shellcheck, and a bats suite against stubbed `launchctl`/`osascript`).
 
 ## Development
 

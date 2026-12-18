@@ -151,11 +151,11 @@
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
       },
       "locked": {
-        "lastModified": 1797620220,
-        "narHash": "sha256-B+qvcuX6h2ly/s2I28czxeg7w1bENJf2icSPlXX0cJI=",
+        "lastModified": 1797621919,
+        "narHash": "sha256-HwrAuLV9fDgHpQ8nDIqrxKDjU2VmPz4Q8FiweyBOcm0=",
         "owner": "nhooey",
         "repo": "agent-skills-nixpkgs",
-        "rev": "846a32842bfe5178f207b3a237a19acf639b7cc4",
+        "rev": "b4fc27839db0c36aea01cac2b886adca93c85acf",
         "type": "github"
       },
       "original": {
@@ -1339,11 +1339,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797614830,
-        "narHash": "sha256-AygT1KHlbeUHswThFk2WvkFg6mEr9cC2dthiCxrJ+Kk=",
+        "lastModified": 1797621817,
+        "narHash": "sha256-cl5+Y+B4zYfjTGQWh0lXaHc82uQzNmn716SyCwa+e+I=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "78b91efdd5193bd2f0f38ee2c94b548226912812",
+        "rev": "8edf2bc990172bb628d8fc797288f7c70a20df50",
         "type": "github"
       },
       "original": {

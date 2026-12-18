@@ -8,6 +8,7 @@
   imports = [
     inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
+    inputs.nix-dev-modules.flakeModules.treefmt-presets
   ];
 
   perSystem =
@@ -24,45 +25,31 @@
       selfPackages = self.packages.${system};
     in
     {
-      treefmt = {
-        projectRootFile = "flake.nix";
-        programs = {
-          nixf-diagnose = {
-            enable = true;
-            autoFix = false;
-            ignore = [ "sema-primop-removed-prefix" ];
-          };
-          nixfmt.enable = true;
-          shellcheck = {
-            enable = true;
-            excludes = [ ".envrc" ];
-          };
-          shfmt = {
-            enable = true;
-            indent_size = 2;
-          };
-        };
-        settings = {
-          formatter = {
-            shellcheck.includes = [
-              "tests/stubs/background-items/*"
-              "tests/stubs/composable-cli-wrapper/*"
-              "tests/stubs/multi-gitter/*"
-              "tests/stubs/nur-packages/*"
-            ];
-            shfmt.includes = [
-              "tests/stubs/background-items/*"
-              "tests/stubs/composable-cli-wrapper/*"
-              "tests/stubs/multi-gitter/*"
-              "tests/stubs/nur-packages/*"
-            ];
-          };
-          global.excludes = [
-            ".agents/**"
-            ".claude/**"
-            "*.bats"
+      nixDevModules.treefmtPresets = {
+        enable = true;
+        markdown = false;
+      };
+
+      treefmt.settings = {
+        formatter = {
+          shellcheck.includes = [
+            "tests/stubs/background-items/*"
+            "tests/stubs/composable-cli-wrapper/*"
+            "tests/stubs/multi-gitter/*"
+            "tests/stubs/nur-packages/*"
+          ];
+          shfmt.includes = [
+            "tests/stubs/background-items/*"
+            "tests/stubs/composable-cli-wrapper/*"
+            "tests/stubs/multi-gitter/*"
+            "tests/stubs/nur-packages/*"
           ];
         };
+        global.excludes = [
+          ".agents/**"
+          ".claude/**"
+          "*.bats"
+        ];
       };
 
       devshells.default = {

@@ -151,11 +151,11 @@
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
       },
       "locked": {
-        "lastModified": 1797533861,
-        "narHash": "sha256-eK1I1aHrGot/rjP5v5ulcBCDdamnghufgKvOlGNhPUI=",
+        "lastModified": 1797620220,
+        "narHash": "sha256-B+qvcuX6h2ly/s2I28czxeg7w1bENJf2icSPlXX0cJI=",
         "owner": "nhooey",
         "repo": "agent-skills-nixpkgs",
-        "rev": "0ca1c39346a7d4e13acc4ffdb96c82dc5400ca30",
+        "rev": "846a32842bfe5178f207b3a237a19acf639b7cc4",
         "type": "github"
       },
       "original": {
@@ -504,11 +504,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797104630,
-        "narHash": "sha256-g51znFLpzxgoSYlo77NIBauKrOfz7lsBlnek3v5mN9w=",
+        "lastModified": 1797614471,
+        "narHash": "sha256-1aqo6T7qBmFtNv89lTngD0Qil/Yv9VMwdJBuSpGSTZU=",
         "owner": "nhooey",
         "repo": "declarative-plans",
-        "rev": "2e85cbb9bb7ae8e97ad398f4d8849b2b9310c9e1",
+        "rev": "98bc0a50373bf66487f56b23f37422d6fd15e322",
         "type": "github"
       },
       "original": {
@@ -1325,14 +1325,6 @@
           "agent-skills-nixpkgs",
           "agent-skills-nix"
         ],
-        "devshell": [
-          "agent-skills-nix",
-          "devshell"
-        ],
-        "document-skills": [
-          "agent-skills-nixpkgs",
-          "document-skills"
-        ],
         "flake-parts": [
           "agent-skills-nixpkgs",
           "flake-parts"
@@ -1344,19 +1336,14 @@
         "systems": [
           "agent-skills-nixpkgs",
           "systems"
-        ],
-        "treefmt-nix": [
-          "agent-skills-nixpkgs",
-          "data-skills",
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1797277821,
-        "narHash": "sha256-9I4VGl5Nlv+LF6S7u4rg2V9Df6UWBIwJt10RgCfiwQI=",
+        "lastModified": 1797614830,
+        "narHash": "sha256-AygT1KHlbeUHswThFk2WvkFg6mEr9cC2dthiCxrJ+Kk=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "78d0668a8d8358238986f4b4142ad4ba5c552cc0",
+        "rev": "78b91efdd5193bd2f0f38ee2c94b548226912812",
         "type": "github"
       },
       "original": {

@@ -36,6 +36,14 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
+    nix-dev-modules = {
+      url = "github:nhooey/nix-dev-modules";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+      };
+    };
 
     # Aggregated downstream repositories (alphabetical).
     # `agent-skills-nix` also provides `darwinModules.default`.
@@ -220,17 +228,19 @@
         "nixpkgs"
         "flake-parts"
         "systems"
+        "nix-dev-modules"
       ];
 
       aggregatedInputs = builtins.removeAttrs inputs infrastructureInputs;
 
       # Every aggregated input's `field` for `system`, merged, with the
       # `default` alias each flake exports stripped (or promoted to the
-      # input's name when it is the only one); see lib/aggregated-for.nix.
-      aggregatedFor = import ./lib/aggregated-for.nix {
-        inherit lib;
+      # input's name when it is the only one), via
+      # `nix-dev-modules.lib.aggregatedFor`.
+      aggregatedFor = inputs.nix-dev-modules.lib.aggregatedFor {
+        inherit inputs infrastructureInputs;
         metaKeys = [ "default" ];
-      } aggregatedInputs;
+      };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [

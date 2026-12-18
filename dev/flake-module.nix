@@ -100,7 +100,6 @@
               root = ../.;
               fileset = lib.fileset.unions [
                 ../README.md
-                ../lib/aggregated-for.nix
                 ../tests/unit/unit.nix
               ];
             };

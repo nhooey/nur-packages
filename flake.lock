@@ -86,11 +86,11 @@
         "xtdb-skills": "xtdb-skills"
       },
       "locked": {
-        "lastModified": 1797810136,
-        "narHash": "sha256-mtLSyL/COBkD02NtO+by/ZejtXq00eIu774hAQ/iiwU=",
+        "lastModified": 1797933136,
+        "narHash": "sha256-ses5y154c30+Olw/BI3TbI6EP4KpHSIB50TMmlNlVD4=",
         "owner": "nhooey",
         "repo": "agent-skills-nixpkgs",
-        "rev": "a74801dde468363c5dddbff24bb76aea1f2429b7",
+        "rev": "da4c5f2d9c55cda6aef97ebdf88752ec59efe381",
         "type": "github"
       },
       "original": {
@@ -432,11 +432,11 @@
         "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1797676909,
-        "narHash": "sha256-RBmn5Q/0f+XXbxsTnqmR8FHQDf6gsef3e8GQimpU49g=",
+        "lastModified": 1797847382,
+        "narHash": "sha256-Bh9MdgV251LdIq0cP5c5Qsa5xnq4PpLW75Bq6vrdoxs=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "952257efd6f6cda5177b3b57e236a8dfe0fa175f",
+        "rev": "b541b55f060ffb8919309696ddd00e66f2f41547",
         "type": "github"
       },
       "original": {

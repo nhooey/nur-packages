@@ -39,11 +39,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798650427,
-        "narHash": "sha256-IaAnkNEaRhOt/l/vg8j9A1rfp2/+YgpMphpvtK0nZSU=",
+        "lastModified": 1798699449,
+        "narHash": "sha256-cWqu+4tXUb7MIddJ+/9t19/XUdVSBz3yOfjsGHmxJpQ=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "9bf9f160acd9707f6402dcd8cff0763e6a466bad",
+        "rev": "01919fdaf24e6284d7b25e4f19313d75d473096c",
         "type": "github"
       },
       "original": {
@@ -87,11 +87,11 @@
         "xtdb-skills": "xtdb-skills"
       },
       "locked": {
-        "lastModified": 1798651017,
-        "narHash": "sha256-yc+5lpaegCqGpy2cYPV8NW9gfffn65Yhp41Qu4Mjsbs=",
+        "lastModified": 1798728480,
+        "narHash": "sha256-WNStPQGwpmyNnPyn2pFh7L/D5oKRSvwg6Ep+YXcpEQc=",
         "owner": "nhooey",
         "repo": "agent-skills-nixpkgs",
-        "rev": "f17d68867b5f6ab11c560c60ab00f2b6d68d61df",
+        "rev": "52811db1b8d8e0e773b81a8ad24a7f931d8e13af",
         "type": "github"
       },
       "original": {
@@ -116,11 +116,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798557971,
-        "narHash": "sha256-2kUXSHI/lYgwFVehrnV+KFdSsjus9cSBMxJy8Ry2hpk=",
+        "lastModified": 1798702231,
+        "narHash": "sha256-w2vTJlXnOBpWRScY5Xj4Jlrka8tJiyIzIFVQILlmHWY=",
         "owner": "nhooey",
         "repo": "cli-plugins",
-        "rev": "e0ca2487d45c30916c28254be503b7a57f0ac506",
+        "rev": "a3b75a0ab0f189520024b4ec15e863dae47f153e",
         "type": "github"
       },
       "original": {
@@ -246,11 +246,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649657,
-        "narHash": "sha256-6rO4zXSIgOpt6xVBuMhsk6dyJQiSonVIrxQh11H4qMU=",
+        "lastModified": 1798721874,
+        "narHash": "sha256-CgitzrWhdsLbim7bi4RYDOAA41a3dPXZWstCot4VLW8=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "7d1f12fb61d66a649b8bf8effc85ca99791960bf",
+        "rev": "eed88d5a3c57fc178d340acc17716ba069e21345",
         "type": "github"
       },
       "original": {
@@ -324,11 +324,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649561,
-        "narHash": "sha256-FNAP6F1CTb0nMHo2aB7CAutLl5V8gSEFc8+3vt/phWw=",
+        "lastModified": 1798721883,
+        "narHash": "sha256-eesA0hXfc15lHYV5PAA5S4JlwJWnBf3hNZ+gEKTsdHc=",
         "owner": "nhooey",
         "repo": "data-skills",
-        "rev": "9bb4b97d031b2a3299865f96da9051b30355df11",
+        "rev": "a5c92d0de70099c7d7dbfdf3419ad9031ba6f830",
         "type": "github"
       },
       "original": {
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798371685,
-        "narHash": "sha256-0TRJVVP+ozSkFX0kbh1i+6uF8uSDdMNt3UPpE/NfBnk=",
+        "lastModified": 1798719875,
+        "narHash": "sha256-oFWi3q3DTDhgfjrZ7MKynZ/JkAbjmr2N3vQAxwsKyjA=",
         "owner": "nhooey",
         "repo": "declarative-plans",
-        "rev": "5f0b1848a35698c340ae299f5fe508fc25cb5f14",
+        "rev": "628981494144a017a9d9c50f366ea1efdc6d8a95",
         "type": "github"
       },
       "original": {
@@ -384,11 +384,11 @@
         "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1798649566,
-        "narHash": "sha256-mOlQcXGVxe+ANpGQyknX2gGgp+NqP1F4Cp727OYLSHs=",
+        "lastModified": 1798721893,
+        "narHash": "sha256-6sFoEFeYnZ/RoQKka96T0zW8P2ajs7TQW93KRoOOxqQ=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "88a32407a90e7c55227aa7872149eddb81d5ab56",
+        "rev": "00be38ac0a6bc94783ca4a56070d795d3d4cc357",
         "type": "github"
       },
       "original": {
@@ -430,11 +430,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798651053,
-        "narHash": "sha256-4koEVhzkqVVQ38dxt0vXWRG/lFPKAE9Dun5KDqH6QfA=",
+        "lastModified": 1798721907,
+        "narHash": "sha256-G2UIruc07PjBIs9ZyQZmg/TWC+pqHJCPrBmMNt10pgE=",
         "owner": "nhooey",
         "repo": "git-marshal",
-        "rev": "6f35d04a14f00d9647f0f3237f927b27d0943986",
+        "rev": "9110472a46395588c205ecba44220144314ebdbd",
         "type": "github"
       },
       "original": {
@@ -474,11 +474,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649577,
-        "narHash": "sha256-pN6qdY4Af3XRM1OwPcED5geKMlXhe8Hy5S4v+zqdUgk=",
+        "lastModified": 1798727645,
+        "narHash": "sha256-C6OhEe346K3CdIHDbPAqko+epDgJS9y1SLIuNtsQsZI=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "5b2e7132931d6b84d08c8d3ccc989402deca3b92",
+        "rev": "30a4b2d5fd846975f364d4b9bff062181e1f67f0",
         "type": "github"
       },
       "original": {
@@ -503,11 +503,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798648817,
-        "narHash": "sha256-WEy3FxOCsqycr3LoV9gSSuFpgftDWiC8juA1DCStTt4=",
+        "lastModified": 1798723007,
+        "narHash": "sha256-0NmWk3Cs4NY0fUxORDrtHBPjX0U8m+fXwVxk0KqODXo=",
         "owner": "nhooey",
         "repo": "git-worktree-manager",
-        "rev": "4bcd44d26e3388d171d86055523e1f71e9cdcc0e",
+        "rev": "e1ec0564db1bef0f47bce58e979e775214d82831",
         "type": "github"
       },
       "original": {
@@ -536,11 +536,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649582,
-        "narHash": "sha256-b5aGSOX78cdsOFMzzm763U8GdnqbBJeBXyJw5gWwzik=",
+        "lastModified": 1798721911,
+        "narHash": "sha256-TFIUTg9Jb/UYwNj/VbTta9D5+b/xX5/nFJYOCwpHESc=",
         "owner": "nhooey",
         "repo": "golang-skills",
-        "rev": "c8538672f5b2998cd99758b5dda2a25debc8325f",
+        "rev": "d5bb8217fbc23bfff7e20fcb9274b5c2757a6c85",
         "type": "github"
       },
       "original": {
@@ -569,11 +569,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649587,
-        "narHash": "sha256-jqDPNxuTcy7SIaUyXySblpgWLTDGFQSRdvjpThEENk0=",
+        "lastModified": 1798721916,
+        "narHash": "sha256-jAGmWUXoZxd8gHifW+n1xzY/xwu7OhXtcAiFjJ5w3B4=",
         "owner": "nhooey",
         "repo": "gstack-nix",
-        "rev": "c4f5719b0a0075063b6d0218cfb5aa46111481f2",
+        "rev": "943bc24f770caf33ce4d1af17d14847f425ebf9b",
         "type": "github"
       },
       "original": {
@@ -628,11 +628,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649602,
-        "narHash": "sha256-G18LzIHdsdt6a/sOwp3QgGNp3i6aFR/cxbXsR49Wac8=",
+        "lastModified": 1798721930,
+        "narHash": "sha256-Vq7/u+WIJg2dckIrWESUuANqV65Z3vfFTzgqs7SpYZE=",
         "owner": "nhooey",
         "repo": "macos-skills",
-        "rev": "053a9b3a509d43fe694db13b2667bd4f79a43933",
+        "rev": "29c2018497d65d88ba3a1da059f53a0dd1da73a3",
         "type": "github"
       },
       "original": {
@@ -661,11 +661,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649612,
-        "narHash": "sha256-HaatpjjWAB3Sqy8clwPb1j+Dqr5r28rMNb35OFptR2g=",
+        "lastModified": 1798721940,
+        "narHash": "sha256-T4yB/iF5MulnLo+DiybBn6hZomLK5eStDMbr1TT4p5k=",
         "owner": "nhooey",
         "repo": "microsoft-skills-nix",
-        "rev": "345ca67849de41fdf246b29ec744ca849f2900e4",
+        "rev": "5aa510e5b8730d0031b75bb42e797aa9b33c09aa",
         "type": "github"
       },
       "original": {
@@ -778,11 +778,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798648847,
-        "narHash": "sha256-MiP+CkdK10Ou4DvMIeHDaTlx8Yw/kotnPbEA2RI5f8c=",
+        "lastModified": 1798721945,
+        "narHash": "sha256-8UUG/4pMgMyNm972nvDyxsgn7aeOSkNMM7OeorJS1A0=",
         "owner": "nhooey",
         "repo": "nix-flake-bump-cascade",
-        "rev": "8c41aac227ea4c33cb7eb5b496acdbf7a784f850",
+        "rev": "565f4f8d220fa93705235e1ea86187ae35cb6a6e",
         "type": "github"
       },
       "original": {
@@ -880,11 +880,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649622,
-        "narHash": "sha256-GkQyMDSzR0Qi8njnLD4uik39kE0bYpJhvEvq7mtG2JQ=",
+        "lastModified": 1798721955,
+        "narHash": "sha256-LfoFvhrcJCrGOvqc6lJHvAMOqjRmw83swQRfM6A0X9k=",
         "owner": "nhooey",
         "repo": "nix-skills",
-        "rev": "70fae0a684ae42110ecdcccf953e4daffd3f1949",
+        "rev": "a3b2657cf3b25b80d406127cf7911b15d7877c4a",
         "type": "github"
       },
       "original": {
@@ -977,11 +977,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649627,
-        "narHash": "sha256-fnDo21MnRGVJKvPCY+YV1E+YRzBle7s4m7fojMDhNaQ=",
+        "lastModified": 1798721965,
+        "narHash": "sha256-zz6GFMu/x3+UKXlrzIzNQEm5xF7BO9knIyPrIXemdyU=",
         "owner": "nhooey",
         "repo": "python-skills",
-        "rev": "2fe300b19eeed4159d2f0d333ba9c5645d5f81f4",
+        "rev": "a21e6a92ea6740439df571639da8c2a29255b1b0",
         "type": "github"
       },
       "original": {
@@ -1027,11 +1027,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649633,
-        "narHash": "sha256-jlvWPVkqUxeJEpGicj3tq9bmxSS9oq50LFAGjJjqnzA=",
+        "lastModified": 1798721969,
+        "narHash": "sha256-7I1Vogbb2pTz1y+e9Pryfi9rejFxWv2gNT+AIRNXQyw=",
         "owner": "nhooey",
         "repo": "rust-skills",
-        "rev": "b6039a0fd334284ff97e580ad78b206b583c75ea",
+        "rev": "962387ca5d10109694dde4d1f37d3bc567c06f5f",
         "type": "github"
       },
       "original": {
@@ -1060,11 +1060,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649637,
-        "narHash": "sha256-BFsKr7J1IJ9raokbEG+iDE1FEFI3Zx1vv54vKnYuOSc=",
+        "lastModified": 1798721974,
+        "narHash": "sha256-PYVffYbGI4T8UYeoqqJfjsl9rhmD/iYdy6S9dQ/YNuY=",
         "owner": "nhooey",
         "repo": "shell-skills",
-        "rev": "294c060fa098f944ae29a84ce5d5da62348d0115",
+        "rev": "278ac2fac37fe9f284c081eb4cc1a2d2f3616693",
         "type": "github"
       },
       "original": {
@@ -1093,11 +1093,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649642,
-        "narHash": "sha256-n29jM0o4B3zze4skUsctiCJ99MJXprGFALaBSf9D8Vo=",
+        "lastModified": 1798721980,
+        "narHash": "sha256-ed+wYDQwPKbUoXUp0QmJNgoEfdNvhndHdz+9J9lgMOg=",
         "owner": "nhooey",
         "repo": "skill-authoring-skills",
-        "rev": "a693bdd42293b15899b09a016d1ac92e599b56a1",
+        "rev": "113885840e7755918b8f3659de4a96e83bbf6dfd",
         "type": "github"
       },
       "original": {
@@ -1126,11 +1126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649709,
-        "narHash": "sha256-nAPuq8CzJ3N+CENRM/nHCQmy7NfSwnyB2PivXQ3WwB8=",
+        "lastModified": 1798721985,
+        "narHash": "sha256-MXOtMq0Ewopc+RKFV55t4j9vujGeLBoQpqRC+rU2W4g=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "fa9a3001bff3001d32a9e3d71108caafc8956d61",
+        "rev": "5cd510053ad458a57f20f573b34bf2e018ea2d0e",
         "type": "github"
       },
       "original": {
@@ -1174,11 +1174,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649714,
-        "narHash": "sha256-EcjsWrz588II/ybC9h7vazmTQdtHwCA8P4fl+nZkah4=",
+        "lastModified": 1798721990,
+        "narHash": "sha256-fwVnvWmvMPK1tZQQyv0l4lkpw/dmecegn3HdhcikdFY=",
         "owner": "nhooey",
         "repo": "typescript-skills",
-        "rev": "f9c2da6629fd3ea4d8cff6c4b96add13bf20208a",
+        "rev": "df8f95e57c889bbcc1ef50368ce4bae08baa1542",
         "type": "github"
       },
       "original": {
@@ -1216,11 +1216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649719,
-        "narHash": "sha256-uKAS2+nXKNBm7BshRPe6dYirpA8UtkoPFwhrB4UmOmA=",
+        "lastModified": 1798721995,
+        "narHash": "sha256-QLG8y6p/tB/sTVwBMQ17yknt7RF08X3uo2JWQv4ucPk=",
         "owner": "nhooey",
         "repo": "writing-skills",
-        "rev": "413b64b2127d22e11b24f898f94d60ab5ea195bb",
+        "rev": "5b25b059089d1d11e09b5006c5bbb2603a81e62f",
         "type": "github"
       },
       "original": {
@@ -1249,11 +1249,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649724,
-        "narHash": "sha256-Qltd4xmWa0MZZ72yny6ysiXgoCYlxR1dxYHJYAnS2Dg=",
+        "lastModified": 1798722000,
+        "narHash": "sha256-bRxeqTRUk+NKZaQqbBkcZlG80WE8D7S43iveI05pr98=",
         "owner": "nhooey",
         "repo": "xtdb-skills",
-        "rev": "f30e6f691ce84da289e6a068e5b2238b3d0e4cdf",
+        "rev": "fc35d4df249b5eb2326c4a6c9916d2be6c301b5d",
         "type": "github"
       },
       "original": {

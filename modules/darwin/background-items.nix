@@ -61,7 +61,7 @@ let
 
   absentItems = builtins.filter (i: i.state == "absent") itemList;
 
-  # What background-items.sh reads: from the store when activation and the
+  # What background-items reads: from the store when activation and the
   # cleanup job run it, from /etc/background-items/config.json for --check.
   configJSON = builtins.toJSON {
     inherit user uid home;

@@ -188,16 +188,14 @@
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         background-items = selfPackages.background-items;
 
-        # The command, built, against stubs of launchctl, osascript, sudo
-        # and sfltool, in a temporary HOME and root folder.
+        # Pure-core and stubbed CLI unit tests for `background-items`.
         background-items-unit =
           pkgs.runCommand "background-items-unit"
             {
               nativeBuildInputs = [
+                pkgs.babashka
                 pkgs.bash
-                pkgs.bats
                 pkgs.coreutils
-                pkgs.jq
               ];
             }
             ''
@@ -207,7 +205,8 @@
               patchShebangs tests/stubs/background-items
               export HOME=$TMPDIR/home
               mkdir -p "$HOME"
-              BI_SCRIPT=${lib.getExe selfPackages.background-items} bats tests/unit/background-items.bats
+              BI_SCRIPT=${lib.getExe selfPackages.background-items} \
+                bb --config pkgs/background-items/bb.edn -m run-tests
               touch $out
             '';
 
